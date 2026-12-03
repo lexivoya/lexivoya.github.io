@@ -1,5 +1,7 @@
 /* Lexivoya · Kurse: persönlicher Fortschritt je Kurs („3 von 8 Folgen geschafft“) und Stand je Folge.
-   Die Weiter-Knöpfe je Kurs setzt lernstand.js (data-weiter-kurs), gleiche Logik wie „Weiterlernen“ im Menü. */
+   Die Weiter-Knöpfe je Kurs setzt lernstand.js (data-weiter-kurs), gleiche Logik wie „Weiterlernen“ im Menü.
+   Folgen-Karten (Befund Andreas Reinert 2026-12-02): Stand je Karte neu / angefangen / ✓ geschafft; die Folge, zu der der
+   Weiter-Knopf des Kurses führt (L.kursZiel), trägt „Loslegen“ bzw. „Weiter“ und ist hervorgehoben. */
 (function () {
   'use strict';
   const L = window.Lernstand;
@@ -11,10 +13,20 @@
     });
     document.querySelectorAll('.folge-status[data-folge]').forEach(s => {
       const f = L.folge(s.dataset.folge), q = Object.keys(f.quiz || {}).length;
-      s.textContent = f.stempel ? '✓ geschafft' : f.gesehen || q ? 'angefangen' : '';
-      s.className = 'folge-status' + (f.stempel ? ' fertig' : '');
+      const stand = f.stempel ? 'fertig' : f.gesehen || q ? 'angefangen' : 'neu';
+      s.textContent = { fertig: '✓ geschafft', angefangen: 'angefangen', neu: 'neu' }[stand];
+      s.className = 'folge-status ' + stand;
+    });
+    document.querySelectorAll('ol[data-folgenliste]').forEach(ol => {
+      const z = L.kursZiel(ol.dataset.folgenliste);
+      ol.querySelectorAll('.folge-karte').forEach(li => {
+        const ja = !!z.folge && li.dataset.folgeKarte === z.folge, b = li.querySelector('.fk-weiter');
+        li.classList.toggle('ist-weiter', ja);
+        if (b) { b.hidden = !ja; b.textContent = ja ? z.wort : ''; }
+      });
     });
   }
   zeigen();
   document.addEventListener('lernstand', zeigen);
+  document.addEventListener('folgen', zeigen);
 })();

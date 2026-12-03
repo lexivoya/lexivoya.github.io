@@ -75,6 +75,22 @@
     return `<li class="ankuendigung" data-ankuendigung="${e.nr}" aria-disabled="true"><span class="ank-bild">${thumbHtml(e.thumb, titel + ' — Thumbnail', '(max-width:520px) 40vw, 200px')}</span>` +
       `<span class="ank-text"><span class="ank-name">${escH(titel)}</span> <span class="ank-termin">Erscheint ${terminHtml(e.ab)}</span> <span class="bald-stempel" aria-hidden="true">Bald</span></span></li>`;
   }
+  // Karte einer erschienenen Folge (Kurse-Seite, Befund Andreas Reinert 2026-12-02): gleiches HTML wie folge_karte_html in bauen.py
+  function folgeMetaText(f) {
+    const t = [];
+    if (f && f.dauer) t.push(`${Math.max(1, Math.round(f.dauer / 60))} Min.`);
+    const n = f && f.woerter ? f.woerter.length : 0;
+    if (n) t.push(`${n} ${n === 1 ? 'neues Wort' : 'neue Wörter'}`);
+    return t.join(' · ');
+  }
+  function folgeKarteHtml(e) {
+    const meta = folgeMetaText(FOLGE(e.id));
+    return `<li class="folge-karte" data-folge-karte="${e.id}"><a class="folge-link" href="${e.url}">` +
+      `<span class="fk-bild">${thumbHtml(e.thumb, 'Vorschaubild Folge ' + e.nr, '(max-width:640px) 92vw, 420px')}<span class="fk-play" aria-hidden="true">Ansehen</span>` +
+      `<span class="fk-weiter" hidden></span></span>` +
+      `<span class="fk-text"><span class="fk-name">${escH(L.folgeLabel(e.id))}</span>` +
+      `<span class="fk-zeile">${meta ? `<span class="fk-meta">${escH(meta)}</span> ` : ''}<span class="folge-status" data-folge="${e.id}"></span></span></span></a></li>`;
+  }
   let neuGebaut = false;
   function folgenZeigen() {
     document.querySelectorAll('[data-folge-ab]').forEach(el => {
@@ -95,7 +111,7 @@
         }).join(' ');
         if (soll === ist) return;
         neuGebaut = true;
-        ol.innerHTML = f.erschienen.filter(e => e.url).map(e => `<li><a href="${e.url}">${escH(L.folgeLabel(e.id))}</a> <span class="folge-status" data-folge="${e.id}"></span></li>`)
+        ol.innerHTML = f.erschienen.filter(e => e.url).map(folgeKarteHtml)
           .concat(f.angekuendigt.map(e => ankuendigungHtml(k, e))).join('\n');
       });
       document.querySelectorAll(`.vormerk[data-vormerk="${k.serie}"]`).forEach(v => {     // Nächste Folge

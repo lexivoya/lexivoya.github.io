@@ -205,22 +205,45 @@ h3 .h-kontext{font-size:.72em;}
 #stempel .stempel-reihe + .kurs-titel{margin-top:1.6rem;}
 
 /* Kurse-Seite */
-.kurs-karten{display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,26rem),1fr)); gap:1.4rem;}
+.kurs-karten{display:grid; grid-template-columns:1fr; gap:1.4rem;}   /* ein Kurs je Zeile: Platz für zwei Folgen-Karten nebeneinander */
 .kurs-karte h2{font-size:1.6rem; margin:.1rem 0 .5rem;}
 .kurs-karte .serie-name{font-family:var(--hand); font-size:1.25rem; color:var(--accent); margin-left:.3rem;}
 .kurs-karte .kicker{font-size:1.25rem; margin-bottom:0;}
 .kurs-karte .sub{margin:.5rem 0 0; color:var(--ink-soft); font-size:.92rem;}
 .kurs-karte .bar{margin-top:1rem;}
-.folgen-liste{margin:1rem 0 0; padding-left:1.3rem; display:grid; gap:.35rem;}
+.folgen-liste{margin:1.1rem 0 0; padding:0; list-style:none; display:grid; grid-template-columns:1fr; gap:1rem;}
+@media (min-width:40rem){ .folgen-liste{grid-template-columns:repeat(2,minmax(0,1fr));} }
 .folgen-liste a{font-weight:600;}
 .folge-status{font-size:.85rem; color:var(--ink-soft); margin-left:.3rem;}
 .folge-status.fertig{color:var(--ok); font-weight:700;}
+/* Folgen-Karten (Befund Andreas Reinert 2026-12-02): erschienene Folge als große, ganz antippbare Karte; mobil eine Spalte,
+   ab ca. 40rem Breite zwei. Die ganze Karte ist ein Link zur Lektionsseite (dort Datenschutz-Hinweis + Abspielen nach Klick). */
+.folge-karte{list-style:none; min-width:0;}
+.folge-link{display:flex; flex-direction:column; height:100%; text-decoration:none; color:var(--ink); background:var(--paper); border:2px solid var(--line); border-radius:10px; overflow:hidden; box-shadow:4px 5px 0 color-mix(in srgb, var(--line) 18%, transparent);}
+.folgen-liste .folge-link{font-weight:400;}
+.folge-link:focus-visible{outline:3px solid var(--accent); outline-offset:3px; border-radius:10px;}
+.fk-bild{position:relative; display:block; aspect-ratio:16/9; background:var(--paper-2); border-bottom:2px solid var(--line);}
+.fk-bild picture,.fk-bild img{display:block; width:100%; height:100%;}
+.fk-bild img{object-fit:cover;}
+.fk-play{position:absolute; left:.6rem; bottom:.6rem; display:inline-flex; align-items:center; gap:.5rem; background:var(--ink); color:var(--paper); font-weight:700; padding:.6rem 1.15rem; border-radius:999px; font-size:1rem; box-shadow:0 2px 10px color-mix(in srgb, #000 30%, transparent); white-space:nowrap;}
+.fk-play::before{content:""; border-left:13px solid currentColor; border-top:8px solid transparent; border-bottom:8px solid transparent;}
+.folge-link:hover .fk-play,.folge-link:focus-visible .fk-play{background:var(--accent); color:#fff;}
+.fk-weiter{position:absolute; right:.6rem; top:.6rem; background:var(--accent); color:#fff; font-weight:700; font-size:.82rem; letter-spacing:.05em; text-transform:uppercase; padding:.18rem .65rem; border-radius:999px;}
+.fk-weiter[hidden]{display:none;}
+.fk-text{display:flex; flex-direction:column; gap:.3rem; padding:.8rem .95rem .95rem;}
+.fk-name{font-weight:700; font-size:1.05rem; line-height:1.3;}
+.fk-zeile{display:flex; flex-wrap:wrap; gap:.25rem .7rem; align-items:baseline; font-size:.9rem; color:var(--ink-soft);}
+.fk-zeile .folge-status{margin-left:0;}
+.fk-zeile .folge-status:empty{display:none;}
+.fk-zeile .folge-status.neu{font-weight:700; color:var(--violet);}
+.fk-zeile .folge-status.angefangen{font-weight:700; color:var(--accent);}
+.folge-karte.ist-weiter .folge-link{border-color:var(--accent); border-width:3px; box-shadow:5px 6px 0 color-mix(in srgb, var(--accent) 40%, transparent);}
 /* Nächste Folge (Vormerk-Eintrag, 2026-11-25): nicht klickbar, ausgegraut, Bald-Stempel im Stempel-Look */
 .vormerk{color:var(--ink-soft);}
 .vormerk-name{font-weight:600; opacity:.75;}
 .vormerk-termin{opacity:.75;}
 /* Folgen zeitgesteuert (2026-11-26): Ankündigungskarte (Thumbnail + Datum, ohne Link) und Player vor dem Termin */
-.folgen-liste .ankuendigung{cursor:default; list-style:none; margin:.55rem 0 .55rem -1.1rem; display:flex; gap:.75rem; align-items:center; color:var(--ink-soft);}
+.folgen-liste .ankuendigung{cursor:default; list-style:none; grid-column:1 / -1; margin:.2rem 0; display:flex; gap:.75rem; align-items:center; color:var(--ink-soft);}
 .ankuendigung .ank-bild{flex:0 0 clamp(7.5rem, 32%, 11rem); border:1.5px solid var(--line); border-radius:6px; overflow:hidden; opacity:.85;}
 .ankuendigung .ank-bild img{display:block; width:100%; height:auto;}
 .ankuendigung .ank-text{display:flex; flex-wrap:wrap; gap:.15rem .4rem; align-items:baseline; font-size:.95rem;}
@@ -315,3 +338,54 @@ footer{padding-bottom:max(2.2rem, calc(1rem + env(safe-area-inset-bottom, 0px)))
 @media (max-width:640px){ .nutzung-block{padding:.9rem .85rem .95rem;} }
 /* Fuß: © unter allen Links (eigene Zeile, kein Trennpunkt) */
 .foot .foot-copy{width:100%; margin:0; font-size:.85rem; color:var(--ink-soft);}
+
+/* PWA-Downloads (Befund Andreas Reinert 2026-12-02, statisch/js/downloads.js): in der installierten App öffnen Anki/CSV ein
+   eigenes Blatt mit „Teilen / Sichern…“ und „Schließen“, das PDF eine Ansicht mit fester Kopfleiste „← Zurück“. */
+html.blatt-offen{overflow:hidden;}
+dialog.dl-blatt{border:2px solid var(--line); background:var(--card); color:var(--ink); padding:0; box-shadow:0 10px 40px color-mix(in srgb, #000 35%, transparent);}
+dialog.dl-blatt::backdrop{background:color-mix(in srgb, #000 45%, transparent);}
+dialog.dl-blatt h2{font-size:1.25rem;}
+.dl-blatt-klein{width:min(34rem, calc(100% - 24px)); border-radius:14px;}
+.dl-blatt-innen{padding:1.2rem 1.25rem max(1.2rem, calc(.8rem + env(safe-area-inset-bottom, 0px)));}
+.dl-blatt-innen .dl-datei{margin:.5rem 0 .4rem; font-weight:600; overflow-wrap:anywhere;}
+.dl-blatt-innen .hinweis{line-height:1.5;}
+.dl-blatt .btn[disabled]{opacity:.6; cursor:progress;}
+.dl-blatt .btn[hidden]{display:none;}
+.dl-meldung{font-size:.92rem; margin-top:.7rem; color:var(--ink-soft);}
+.dl-meldung:empty{display:none;}
+@media (max-width:640px){
+  dialog.dl-blatt-klein{margin:auto 0 0; width:100%; max-width:100%; border-radius:16px 16px 0 0; border-bottom:0;}
+  .dl-blatt-klein .zeile-knoepfe{flex-direction:column;}
+  .dl-blatt-klein .zeile-knoepfe .btn{width:100%; text-align:center;}
+}
+dialog.dl-blatt-pdf{width:100%; height:100%; max-width:none; max-height:none; margin:0; border:0; border-radius:0; background:var(--paper);}
+dialog.dl-blatt-pdf[open]{display:flex; flex-direction:column;}
+.pdf-kopf{position:sticky; top:0; z-index:2; display:flex; align-items:center; gap:.6rem; background:var(--paper); border-bottom:2px solid color-mix(in srgb, var(--line) 30%, transparent);
+  padding:max(.6rem, env(safe-area-inset-top, 0px)) max(.8rem, env(safe-area-inset-right, 0px)) .6rem max(.8rem, env(safe-area-inset-left, 0px));}
+.pdf-kopf h2{flex:1; min-width:0; font-size:1.05rem; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.dl-blatt-pdf > .dl-meldung{margin:.4rem .9rem 0;}
+.pdf-rahmen{flex:1; width:100%; min-height:0; border:0; background:#fff;}
+.pdf-fuss{margin:0; padding:.5rem .9rem max(.6rem, env(safe-area-inset-bottom, 0px)); text-align:center;}
+.pdf-ersatz{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.6rem; padding:1.5rem; text-align:center;}
+.pdf-ersatz p:first-child{font-weight:700; overflow-wrap:anywhere;}
+.pdf-ersatz .hinweis{max-width:26rem; line-height:1.5;}
+.pdf-kopf .btn-klein{padding:.4rem .7rem; white-space:nowrap;}
+@media (max-width:420px){ .pdf-kopf h2{font-size:.92rem;} .pdf-kopf{gap:.4rem;} }
+
+/* NOIR-Folgenseite (Auftrag Andreas Reinert 2026-12-02): Kurzinhalt, Vokabelblatt als HTML-Abschnitt, Netzwerk-Eintrag */
+.serie .state[hidden]{display:none;}
+.series:has(> :nth-child(6)){grid-template-columns:repeat(3,1fr);}   /* sechste Reihe (NOIR): 3 × 2 statt 5 + 1 */
+@media (max-width:820px){ .series:has(> :nth-child(6)){grid-template-columns:1fr 1fr;} }
+.noir-folge .kurzinhalt p{margin:.7rem 0 0; max-width:40rem;}
+.vokabelblatt .vb-kopf{font-weight:700; margin-top:.2rem;}
+.vokabelblatt h3{margin:1.4rem 0 .4rem; font-size:1.1rem;}
+.vokabelblatt .vb-tabelle td.en{font-weight:700; overflow-wrap:anywhere;}
+.vokabelblatt .vb-tabelle td:last-child{overflow-wrap:anywhere;}
+.vokabelblatt .vb-erklaert{margin-top:1.2rem; max-width:46rem;}
+.vokabelblatt .vb-ki{margin-top:1rem;}
+@media print{   /* Drucken der Folgenseite = Vokabelblatt */
+  header, footer, .brotkrumen, .noir-folge > .hero, .noir-folge > #kapitel, .noir-folge > hr.rule, .noir-folge > #naechste-folge,
+  .noir-folge > #speicher-hinweis{display:none !important;}
+  .vokabelblatt .table-scroll{overflow:visible;}
+  .vokabelblatt tr{break-inside:avoid;}
+}
