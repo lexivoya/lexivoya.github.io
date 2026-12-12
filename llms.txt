@@ -1,0 +1,44 @@
+# Lexivoya
+
+> Lexivoya erzählt fortlaufende Serien zum Sprachenlernen. Heute online: CHINWAG, Englisch für Deutschsprachige ab null (A1), mit Video, Wortmomenten, Quiz, Vokabelblatt und Anki-Deck. Kostenlos, ohne Konto, ohne Tracking.
+
+Lexivoya is a free language-learning project from Switzerland. The courses are made for German speakers (explanations in German); an English overview is at https://lexivoya.com/en/. The voices are AI-generated and labelled as such.
+
+## Start und Kurse (Deutsch)
+
+- [Startseite](https://lexivoya.com/): Was Lexivoya ist, Folge 1 von CHINWAG, häufige Fragen.
+- [Kurse](https://lexivoya.com/kurse/): Alle Kurse mit erschienenen Folgen.
+- [Materialien](https://lexivoya.com/materialien/): Vokabelblatt (PDF), Anki-Deck und Tabelle (CSV) zum Herunterladen, kostenlos.
+
+## Folgen: Englisch · A1 · CHINWAG
+
+- [Englisch · A1 · Folge 1 — Hello, Edinburgh](https://lexivoya.com/chinwag/folge-1/): Sofía kommt aus dem sonnigen Valencia in Edinburgh an — mit einem Koffer, viel Schulenglisch und dem Regen von der Seite. Du lernst zu grüßen, dich vorzustellen, nach einem Namen zu fragen und zu buchstabieren.
+- [Englisch · A1 · Folge 2 — Where are you from?](https://lexivoya.com/chinwag/folge-2/): Mr MacLeod steigt fünf Stockwerke hinauf, um Sofía eine einzige Frage zu stellen. Du lernst zu sagen, woher du kommst, danach zu fragen, Länder und Nationalitäten zu unterscheiden und kurz mit Ja oder Nein zu antworten.
+- [Englisch · A1 · Folge 3 — What's your number?](https://lexivoya.com/chinwag/folge-3/): Sofía braucht eine britische Telefonnummer, und der Verkäufer im Handyladen spricht viel zu schnell. Du lernst die Zahlen bis zwanzig, fragst nach dem Preis und nach einer Telefonnummer — und bittest, langsamer zu sprechen.
+- [Englisch · A1 · Folge 4 — What are you reading?](https://lexivoya.com/chinwag/folge-4/): Sofías erster Tag im Buchladen Ink & Thistle — und Morag stellt nur eine einzige Frage. Du lernst nach der Uhrzeit zu fragen, nach Dingen zu fragen und sie zu benennen und Tee höflich anzunehmen oder abzulehnen.
+- [Englisch · A1 · Folge 5 — Monday to Sunday](https://lexivoya.com/chinwag/folge-5/): Morags Dienstplan passt auf eine kleine Karte — und Sofía lernt die ganze Woche. Du lernst die Wochentage, „today“ und „tomorrow“, den Abschied „See you on …“ und die Buchstaben B, C, D, G, P und T.
+
+## Lexivoya NOIR
+
+- [Lexivoya NOIR](https://lexivoya.com/noir/): Serie für Fortgeschrittene: Geschichte ganz auf Englisch, Vokabelblatt auf Deutsch.
+- [SALTED zum Hören](https://lexivoya.com/noir/hoeren/): Hörbuch auf Englisch (und auf Deutsch) mit mitlaufendem Text und zuschaltbarer Übersetzung.
+- [SALTED, Folge 1: The Fall](https://lexivoya.com/noir/salted/s01e01/): Kurzinhalt, Kapitel, Was bisher geschah und Vokabelblatt der Folge.
+- [Maries Notizbuch](https://lexivoya.com/noir/salted/notizbuch/): Alle englischen Ausdrücke der Staffel mit deutscher Bedeutung, zum Drucken.
+- [SALTED – Band 1 (E-Book, kostenlos)](https://lexivoya.com/noir/salted/buch/): Die ganze erste Staffel zum Lesen: EPUB und PDF auf Englisch und Deutsch, kostenlos; Online-Lesefassung mit Sprung ins Hörbuch.
+
+## Hilfe und Rechtliches
+
+- [Hilfe & Fragen](https://lexivoya.com/hilfe/): Antworten auf häufige Fragen: kostenlos, ohne Konto, KI-Stimmen, App, Datenschutz.
+- [Nutzung & Unterricht](https://lexivoya.com/nutzung/): Was erlaubt ist, auch im Unterricht.
+- [Kontakt](https://lexivoya.com/kontakt/): support@lexivoya.com
+- [Impressum](https://lexivoya.com/impressum/): Verantwortlich für Lexivoya.
+- [Datenschutz](https://lexivoya.com/datenschutz/): Keine Cookies, kein Tracking; YouTube erst nach Klick.
+
+## English
+
+- [Lexivoya in English](https://lexivoya.com/en/): Overview in English.
+- [Help & FAQ](https://lexivoya.com/en/help/): Common questions in English.
+- [SALTED audiobook in German](https://lexivoya.com/en/noir/listen/): A thriller in German for advanced learners, with the text running along and an English translation.
+- [Lexivoya NOIR: SALTED in German](https://lexivoya.com/en/noir/): A business thriller in German for advanced learners: film, audiobook and e-book.
+- [SALTED, episode 1: Der Sturz](https://lexivoya.com/en/noir/salted/s01e01/): Summary, chapters, previously and word sheet of the German episode.
+- [SALTED – Band 1 (free e-book)](https://lexivoya.com/en/noir/salted/book/): The whole first season to read: EPUB and PDF in German and English, free; read online with jumps into the audiobook.

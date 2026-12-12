@@ -1,0 +1,46 @@
+{
+ "name": "Lexivoya",
+ "short_name": "Lexivoya",
+ "description": "Learn languages by following a story. Free, no account.",
+ "lang": "en",
+ "dir": "ltr",
+ "id": "/en/",
+ "start_url": "/en/",
+ "scope": "/en/",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#f4ecda",
+ "theme_color": "#f4ecda",
+ "icons": [
+  {
+   "src": "/icons/icon-144.png",
+   "sizes": "144x144",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/icons/icon-256.png",
+   "sizes": "256x256",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

@@ -39,7 +39,7 @@
       Array.from({ length: k.folgen_geplant || k.folgen.length }, (_, i) => {
         const id = k.folgen[i], s = id && L.folge(id).stempel, titel = id ? L.folgeLabel(id) : `${k.sprache} · ${k.niveau} · Folge ${i + 1}`;
         return s ? `<span class="stempel" title="${esc(titel)} — geschafft am ${datum(s)}">Folge ${i + 1}<small>geschafft</small></span>`
-          : `<span class="stempel leer" title="${esc(titel)}">Folge ${i + 1}${id ? '' : '<small>kommt bald</small>'}</span>`;
+          : `<span class="stempel leer" title="${esc(titel)}">Folge ${i + 1}</span>`;
       }).join('') + '</div>').join('');
   }
 

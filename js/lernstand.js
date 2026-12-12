@@ -168,7 +168,15 @@
       } else { if (w.box > 0) { w.box = 1; w.faellig = heute(); } w.falsch++; }
       w.zuletzt = heute(); sichern();
     },
-    folge(id) { return S.folgen[id] || { gesehen: false, quiz: {}, stempel: null }; },   // nur lesen: legt nichts an
+    // Kapiteltest (Nachtrag 08.12.2026): Wörter falscher Aufgaben zurück in Box 0 (Tinte «neu»). Nur Wörter mit Eintrag im
+    // Lernstand; ohne Eintrag ist ein Wort ohnehin «neu». Rückgabe: Anzahl geänderter Wörter.
+    zurueckInsHeft(ids) {
+      let n = 0;
+      for (const id of ids) { const w = S.woerter[id]; if (!w) continue; w.box = 0; w.faellig = null; w.falsch++; w.zuletzt = heute(); n++; }
+      if (n) sichern();
+      return n;
+    },
+    folge(id) { return S.folgen[id] ||{ gesehen: false, quiz: {}, stempel: null }; },   // nur lesen: legt nichts an
     folgeSetzen(id, f) { S.folgen[id] = f; L.stempelPruefen(id); sichern(); },
     stempelPruefen(id) {                                 // Stempel: Folge gesehen + jede Quizfrage beantwortet
       const f = S.folgen[id], fo = DATEN.folgen.find(x => x.id === id);
@@ -258,6 +266,7 @@
     if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme;
     // Statusleiste/Fensterfarbe folgt dem gewählten Thema (sonst dem System, über media in den theme-color-Tags)
     document.querySelectorAll('meta[name="theme-color"]').forEach(m => {
+      if (m.hasAttribute('data-fest')) return;           // NOIR-Seiten: immer dunkel, unabhängig vom Thema (Auftrag 2026-12-03)
       if (!m.dataset.media) m.dataset.media = m.getAttribute('media') || '';
       if (t) { m.setAttribute('media', 'all'); m.setAttribute('content', t === 'dark' ? '#211b10' : '#f4ecda'); }
       else { m.setAttribute('media', m.dataset.media); m.setAttribute('content', /dark/.test(m.dataset.media) ? '#211b10' : '#f4ecda'); }
@@ -266,6 +275,7 @@
   try { thema(localStorage.getItem(THEMA)); } catch (e) {}
   // ---------------------------------------------------------------- Menü „Weiterlernen“ und Weiter-Knöpfe je Kurs
   function weiterZeigen() {
+    if (!document.querySelector('a[data-weiter], a[data-weiter-kurs]')) return;   // EN-Welt, NOIR: kein Weiterlernen-Knopf (W1 2026-12-06)
     const w = L.weiterlernen();
     document.querySelectorAll('a[data-weiter]').forEach(a => {
       a.href = w.href; a.title = w.titel;
@@ -284,7 +294,7 @@
   const APP_HINWEIS = 'lexivoya.app-hinweis';
   function appHinweis() {
     let gesehen = false; try { gesehen = localStorage.getItem(APP_HINWEIS) === '1'; } catch (e) {}
-    if (!APP || gesehen || L.hatDaten() || document.getElementById('app-hinweis')) return;
+    if (!APP || gesehen || L.hatDaten() || document.getElementById('app-hinweis') || document.documentElement.lang !== 'de') return;   // nur deutsche Welt (W1)
     const box = document.createElement('aside'); box.id = 'app-hinweis'; box.className = 'karte app-hinweis wrap-innen'; box.setAttribute('role', 'note');
     box.innerHTML = `<h2>Willkommen in der Lexivoya-App</h2>
       <p>Die App auf deinem Home-Bildschirm hat ihren <b>eigenen Speicher</b> — getrennt von Safari. Wenn du vorher schon in Safari gelernt hast, ist dein Stand hier deshalb noch nicht zu sehen. So nimmst du ihn mit:</p>
@@ -366,7 +376,8 @@
   };
 
   // ---------------------------------------------------------------- Antwort vergleichen
-  const norm = s => s.toLowerCase().replace(/[’‘`´]/g, "'").replace(/[.,!?…;:"„“”«»]/g, ' ').replace(/\s+/g, ' ').trim();
+  // ss = ß (Entscheid Andreas Reinert 2026-12-04): deutsche und Schweizer Tastatur sind gleichwertig.
+  const norm = s => s.toLowerCase().replace(/[ßẞ]/g, 'ss').replace(/[’‘`´]/g, "'").replace(/[.,!?…;:"„“”«»]/g, ' ').replace(/\s+/g, ' ').trim();
   function abstand(a, b) {
     const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
     for (let j = 1; j <= b.length; j++) d[0][j] = j;

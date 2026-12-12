@@ -1,0 +1,87 @@
+/* Lexivoya · Hörbuch-Player mit Teleprompter (Website-Auftrag W2). Look, Verhalten und Bedienung nach dem abgenommenen Entwurf
+   «SALTED Mitlesen» (Andreas Reinert 05.12.2026): Nachtblau, Salzweiss, Kupfer für Übersetzung und Abspielkopf; Cormorant Garamond
+   (Titel), Source Serif 4 (Lesetext), Inter (Bedienung), alle SIL OFL 1.1, selbst gehostet. Ziele ≥ 44 px, jede Beschriftung bleibt
+   mit ihrem Schalter auf einer Zeile, auf 390 px kein Querscrollen. */
+@font-face{font-family:"Cormorant Garamond";src:url(/fonts/CormorantGaramond-hb.woff2) format("woff2");font-weight:500 600;font-display:swap}
+@font-face{font-family:"Source Serif 4";src:url(/fonts/SourceSerif4-hb.woff2) format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"Inter";src:url(/fonts/Inter-hb.woff2) format("woff2");font-weight:400 600;font-display:swap}
+.hb{--bg:#0b1220;--deep:#070c16;--panel:#111b2e;--ink:#eef1f4;--dim:#8a96aa;--faint:#4b5669;--cu:#c98a5a;--cu2:#e2a676;--line:#1f2b42;
+  background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.hb *{box-sizing:border-box;min-width:0}
+.hb-wrap{max-width:980px;margin:0 auto;padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.hb-kicker{font:600 12px/1.2 Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--cu);margin:0 0 8px}
+.hb-h1{font:600 clamp(32px,5vw,48px)/1.05 "Cormorant Garamond",Georgia,serif;letter-spacing:-.01em;margin:0 0 4px;color:var(--ink)}
+.hb-sub{color:var(--dim);margin:0 0 20px;max-width:44rem}
+.hb-player{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.hb-art{position:relative;aspect-ratio:16/7;max-width:100%;background:var(--deep)}
+.hb-bilder{position:absolute;inset:0}
+.hb-bilder img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s ease}
+.hb-bilder img.karte{object-fit:contain;background:var(--deep)}
+.hb-bilder img.sicht{opacity:1}
+.hb-art::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(7,12,22,.85));pointer-events:none}
+.hb-card{position:absolute;left:clamp(16px,3vw,32px);bottom:clamp(14px,3vw,28px);right:16px;z-index:1}
+.hb-card b{display:block;font:600 clamp(22px,3.4vw,34px)/1.1 "Cormorant Garamond",Georgia,serif}
+.hb-card span{color:var(--dim);font-size:13px}
+.hb-card{transition:opacity .8s}.hb-art.titelkarte .hb-card{opacity:0}.hb-art.titelkarte::after{opacity:0}
+.hb-bar{display:flex;align-items:center;gap:12px;padding:14px clamp(14px,2.5vw,22px);flex-wrap:wrap}
+.hb button,.hb .seg-a{font:inherit;color:var(--ink);background:none;border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer}
+.hb button:hover,.hb .seg-a:hover{border-color:var(--dim)}
+.hb button:focus-visible,.hb .seg-a:focus-visible,.hb .hb-rail:focus-visible{outline:2px solid var(--cu);outline-offset:2px}
+.hb .hb-play{width:52px;height:52px;padding:0;background:var(--cu);border:none;color:#1a1009;display:grid;place-items:center}
+.hb .hb-play:hover{background:var(--cu2)}
+.hb .hb-play:disabled{opacity:.5;cursor:default}
+.hb-track{flex:1 1 200px;display:flex;align-items:center;gap:10px}
+.hb-rail{position:relative;flex:1;height:44px;cursor:pointer;border-radius:3px}   /* Ziel 44 px hoch, Spur 6 px wie im Entwurf */
+.hb-rail::before{content:"";position:absolute;left:0;right:0;top:50%;height:6px;margin-top:-3px;background:var(--line);border-radius:3px}
+.hb-fill{position:absolute;left:0;top:50%;height:6px;margin-top:-3px;background:var(--cu);border-radius:3px}
+.hb-time{font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hb .hb-weiter{border-color:var(--cu);color:var(--cu2)}
+.hb-opts{display:flex;flex-wrap:wrap;align-items:center;padding:0 clamp(14px,2.5vw,22px) 14px;column-gap:22px;row-gap:10px}
+.hb .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.hb .seg button,.hb .seg .seg-a{border:none;border-radius:0;min-height:44px;min-width:44px;justify-content:center;padding:0 13px;font-size:14px;color:var(--dim);display:inline-flex;align-items:center;text-decoration:none}
+.hb .seg button[aria-pressed=true],.hb .seg .seg-a[aria-current=page]{background:#1d2a44;color:var(--ink)}
+.hb-lbl{font-size:13px;color:var(--dim);margin-right:2px}
+.hb-grp{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.hb-kapitel{border-top:1px solid var(--line);padding:0 clamp(14px,2.5vw,22px)}
+.hb-kapitel summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--dim);font-size:14px}
+.hb-kap-liste{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.hb-kap-liste button{font-size:14px;text-align:left}
+.hb-kap-liste .t{color:var(--cu2);font-variant-numeric:tabular-nums}
+.hb-prompt{position:relative;margin-top:18px;background:var(--deep);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.hb-view{position:relative;height:clamp(300px,46vh,400px);overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
+.hb-prompt.full .hb-view{height:auto;max-height:70vh;overflow-y:auto;-webkit-mask-image:none;mask-image:none}
+.hb-lines{padding:0 clamp(18px,5vw,56px);transition:transform .9s cubic-bezier(.22,.7,.2,1)}
+.hb-prompt.full .hb-lines{transform:none!important;padding-block:24px}
+.hb-laedt{color:var(--dim);padding:24px 0}
+.hb .u{padding:14px 0;cursor:pointer;transition:opacity .6s,color .6s}
+.hb .u p{margin:0;font-family:"Source Serif 4",Georgia,serif;font-size:var(--hb-fs,24px);line-height:1.45;color:var(--faint);transition:color .6s,font-size .6s;overflow-wrap:anywhere}
+.hb .u .tr{font-size:calc(var(--hb-fs,24px)*.72);color:transparent;max-height:0;overflow:hidden;transition:max-height .6s,color .6s;margin-top:0}
+.hb .u.near p{color:var(--dim)}
+.hb .u.on p{color:var(--ink)}
+.hb .u.on .tr{color:var(--cu2);max-height:12em;margin-top:8px}
+.hb-prompt.full .u .tr{color:#7b6450;max-height:12em;margin-top:6px}
+.hb-prompt.full .u .tr.fort{display:none}
+.hb-prompt.full .u.on .tr{color:var(--cu2)}
+.hb .u:hover p{color:var(--ink)}
+.hb .u .id{font:500 11px Inter,sans-serif;color:var(--faint);letter-spacing:.02em}
+.hb-ptool{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px clamp(14px,2.5vw,22px);border-top:1px solid var(--line)}
+.hb .hb-back{position:absolute;left:50%;transform:translateX(-50%);bottom:64px;background:var(--cu);color:#1a1009;border:none;font-weight:600;white-space:nowrap}
+.hb-naechste-p{margin:14px 0 0}
+.hb .hb-naechste{background:var(--cu);color:#1a1009;border:none;font-weight:600}
+.hb-note{font-size:13px;color:var(--dim);margin-top:14px}
+.hb-folgen-abschnitt h2{font:600 clamp(24px,3.4vw,32px)/1.1 "Cormorant Garamond",Georgia,serif;margin:36px 0 12px;color:var(--ink)}
+.hb-folgen{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.hb-folge{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.hb-folge.aktiv{border-color:var(--cu)}
+.hb .hb-folge-knopf{border:none;padding:0;min-height:44px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;text-align:left;width:100%;border-radius:8px}
+.hb-folge-nr{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--cu2);white-space:nowrap}
+.hb-folge-titel{font:600 22px/1.15 "Cormorant Garamond",Georgia,serif}
+.hb-folge-dauer{font-size:13px;color:var(--dim);white-space:nowrap}
+.hb-kurz{margin:2px 0 4px;color:var(--dim);font-size:15px}
+.hb-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hb-link{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none}
+@media(prefers-reduced-motion:reduce){.hb-lines,.hb .u,.hb .u p,.hb .u .tr,.hb-bilder img{transition:none}}
+@media(max-width:600px){.hb-art{aspect-ratio:4/3}.hb-time{font-size:12px}}
+/* Nachtrag W3 (07.12.2026): dezenter Hinweis unter der Sprachwahl, nur solange die Lernsprache läuft */
+.hb-tipp{font-size:13px;color:var(--dim);margin:8px 0 0}
+.hb-tipp[hidden]{display:none}

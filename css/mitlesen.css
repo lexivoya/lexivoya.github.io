@@ -1,0 +1,26 @@
+/* Lexivoya · CHINWAG-Mitlesen (ENTWURF, W2 Punkt 5). Hausstil CHINWAG (templates/stile/chinwag-urban-sketch.md): Papier und Tusche,
+   Erzähler (nur Deutsch) in Heide-Violett, Englisch in Tusche, Übersetzung leise darunter. Ziele ≥ 44 px, kein Querscrollen auf 390 px. */
+.ml-box{position:relative;border:1.5px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+.ml-view{position:relative;height:clamp(240px,38vh,340px);overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent);mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent)}
+.ml.full .ml-view{height:auto;max-height:65vh;overflow-y:auto;-webkit-mask-image:none;mask-image:none}
+.ml-lines{padding:0 clamp(14px,4vw,40px);transition:transform .9s cubic-bezier(.22,.7,.2,1)}
+.ml.full .ml-lines{transform:none!important;padding-block:18px}
+.ml-leer{color:var(--ink-soft);padding:20px 0}
+.mu{padding:10px 0;cursor:pointer}
+.mu p{margin:0;font-size:clamp(18px,2.6vw,22px);line-height:1.45;color:var(--ink-soft);opacity:.55;transition:opacity .5s,color .5s;overflow-wrap:anywhere}
+.mu.de p{font-style:italic}
+.mu .tr{font-size:.82em;margin-top:2px;opacity:.45}
+.mu.near p{opacity:.8}
+.mu.on p{opacity:1;color:var(--ink)}
+.mu.on.de p{color:#6d4f7d}
+.mu.on .tr{color:var(--ink-soft)}
+.mu:hover p{opacity:1}
+.ml-tool{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:8px clamp(12px,2.5vw,18px);border-top:1.5px solid var(--line)}
+.ml-grp{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.ml-lbl{font-size:14px;color:var(--ink-soft)}
+.ml-seg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.ml-seg button,.ml-btn{font:inherit;font-size:15px;color:var(--ink);background:none;border:0;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer}
+.ml-seg button[aria-pressed=true]{background:var(--paper-2);font-weight:600}
+.ml-btn{border:1.5px solid var(--line);border-radius:999px}
+.ml-back{position:absolute;left:50%;transform:translateX(-50%);bottom:68px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--accent);color:#fff;font:inherit;font-weight:600;white-space:nowrap;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.ml-lines,.mu p{transition:none}}

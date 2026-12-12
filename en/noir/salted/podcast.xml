@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:podcast="https://podcastindex.org/namespace/1.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<channel>
+  <atom:link href="https://lexivoya.com/en/noir/salted/podcast.xml" rel="self" type="application/rss+xml"/>
+  <title>SALTED – eine Lexivoya-NOIR-Geschichte (German audio drama)</title>
+  <link>https://lexivoya.com/en/noir/listen/</link>
+  <language>de</language>
+  <description>Marie wacht in einem Blockhaus über einer Schlucht in Kanada auf. Sie weiss nicht, wie sie dorthin gekommen ist. Der Mann neben ihr sagt, er habe sie am Fluss gefunden – und er kennt ihren Namen. SALTED is a thriller with a love story, told entirely in clear, natural standard German for advanced learners. Episodes run 13 to 17 minutes. On lexivoya.com you can read along line by line in German and English, and Marie&#x27;s notebook collects the most useful words and phrases of every episode. Part of Lexivoya NOIR. Voices and music are AI-generated. Stimmen und Musik KI-generiert.</description>
+  <itunes:summary>A thriller in German for advanced learners: a woman wakes up in a stranger&#x27;s cabin in Canada, with no memory. He knows her name. Read along in German and English on lexivoya.com. Voices and music AI-generated.</itunes:summary>
+  <itunes:author>Lexivoya</itunes:author>
+  <itunes:owner><itunes:name>Lexivoya</itunes:name><itunes:email>support@lexivoya.com</itunes:email></itunes:owner>
+  <itunes:image href="https://media.lexivoya.com/salted/podcast/salted-de-cover-3000.jpg"/>
+  <image><url>https://media.lexivoya.com/salted/podcast/salted-de-cover-3000.jpg</url><title>SALTED – eine Lexivoya-NOIR-Geschichte (German audio drama)</title><link>https://lexivoya.com/en/noir/listen/</link></image>
+  <itunes:category text="Education"><itunes:category text="Language Learning"/></itunes:category>
+  <itunes:category text="Fiction"><itunes:category text="Drama"/></itunes:category>
+  <itunes:explicit>false</itunes:explicit>
+  <itunes:type>serial</itunes:type>
+  <copyright>© 2026 Lexivoya</copyright>
+  <podcast:locked owner="support@lexivoya.com">yes</podcast:locked>
+  <podcast:guid>c89545db-488a-50d3-937d-8414b0a77e75</podcast:guid>
+  <podcast:medium>podcast</podcast:medium>
+  <item>
+    <title>Der Sturz</title>
+    <itunes:title>Der Sturz</itunes:title>
+    <itunes:episode>1</itunes:episode>
+    <itunes:season>1</itunes:season>
+    <itunes:episodeType>full</itunes:episodeType>
+    <guid isPermaLink="false">lexivoya-salted-s01e01-de</guid>
+    <pubDate>Sat, 12 Dec 2026 10:00:00 GMT</pubDate>
+    <link>https://lexivoya.com/en/noir/listen/#folge-1</link>
+    <description>Marie wacht im Bett eines Fremden auf, mit einem Pflaster auf der Stirn und ohne Erinnerung. Luca sagt, er habe sie in der Schlucht gefunden. Er kennt ihren Namen – und Marie ist sicher, dass er lügt. Marie wakes up in a stranger&#x27;s bed. He knows her name. Maries Notizbuch mit den wichtigsten Wörtern der Folge: lexivoya.com. Stimmen und Musik KI-generiert. Voices and music AI-generated.</description>
+    <enclosure url="https://media.lexivoya.com/salted/s01/de/salted-s01e01-de.mp3" length="17267868" type="audio/mpeg"/>
+    <itunes:duration>719</itunes:duration>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:image href="https://media.lexivoya.com/salted/podcast/salted-de-cover-3000.jpg"/>
+    <podcast:transcript url="https://media.lexivoya.com/salted/s01/de/salted-s01e01-de.vtt" type="text/vtt" language="de" rel="captions"/>
+    <podcast:chapters url="https://media.lexivoya.com/salted/s01/de/salted-s01e01-de.chapters.json" type="application/json+chapters"/>
+  </item>
+  <item>
+    <title>Die Besucherkarte</title>
+    <itunes:title>Die Besucherkarte</itunes:title>
+    <itunes:episode>2</itunes:episode>
+    <itunes:season>1</itunes:season>
+    <itunes:episodeType>full</itunes:episodeType>
+    <guid isPermaLink="false">lexivoya-salted-s01e02-de</guid>
+    <pubDate>Sat, 12 Dec 2026 10:01:00 GMT</pubDate>
+    <link>https://lexivoya.com/en/noir/listen/#folge-2</link>
+    <description>Ein Frühstück und eine Frage, auf die Luca nicht antworten will. In der Tasche von Maries roter Jacke steckt ein kleines Stück Plastik mit ihrem Namen. Auf Lucas Schreibtisch liegen drei graue Steine, die sie schon einmal gesehen hat. A visitor badge, three grey stones – and one day to decide. Maries Notizbuch: lexivoya.com. Stimmen und Musik KI-generiert. Voices and music AI-generated.</description>
+    <enclosure url="https://media.lexivoya.com/salted/s01/de/salted-s01e02-de.mp3" length="18359945" type="audio/mpeg"/>
+    <itunes:duration>765</itunes:duration>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:image href="https://media.lexivoya.com/salted/podcast/salted-de-cover-3000.jpg"/>
+    <podcast:transcript url="https://media.lexivoya.com/salted/s01/de/salted-s01e02-de.vtt" type="text/vtt" language="de" rel="captions"/>
+    <podcast:chapters url="https://media.lexivoya.com/salted/s01/de/salted-s01e02-de.chapters.json" type="application/json+chapters"/>
+  </item>
+  <item>
+    <title>Vancouver, 21:14 Uhr</title>
+    <itunes:title>Vancouver, 21:14 Uhr</itunes:title>
+    <itunes:episode>3</itunes:episode>
+    <itunes:season>1</itunes:season>
+    <itunes:episodeType>full</itunes:episodeType>
+    <guid isPermaLink="false">lexivoya-salted-s01e03-de</guid>
+    <pubDate>Sat, 12 Dec 2026 10:02:00 GMT</pubDate>
+    <link>https://lexivoya.com/en/noir/listen/#folge-3</link>
+    <description>Dreissig Stockwerke über dem Hafen reden drei Männer über einen Deal von eins Komma zwei Milliarden Franken – und über eine Leiche, die niemand gefunden hat. Am anderen Ende der Stadt packt Maries beste Freundin Lea einen Koffer. Three men, one deal, one missing body. Maries Notizbuch: lexivoya.com. Stimmen und Musik KI-generiert. Voices and music AI-generated.</description>
+    <enclosure url="https://media.lexivoya.com/salted/s01/de/salted-s01e03-de.mp3" length="18522865" type="audio/mpeg"/>
+    <itunes:duration>772</itunes:duration>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:image href="https://media.lexivoya.com/salted/podcast/salted-de-cover-3000.jpg"/>
+    <podcast:transcript url="https://media.lexivoya.com/salted/s01/de/salted-s01e03-de.vtt" type="text/vtt" language="de" rel="captions"/>
+    <podcast:chapters url="https://media.lexivoya.com/salted/s01/de/salted-s01e03-de.chapters.json" type="application/json+chapters"/>
+  </item>
+  <item>
+    <title>Die Schlucht</title>
+    <itunes:title>Die Schlucht</itunes:title>
+    <itunes:episode>4</itunes:episode>
+    <itunes:season>1</itunes:season>
+    <itunes:episodeType>full</itunes:episodeType>
+    <guid isPermaLink="false">lexivoya-salted-s01e04-de</guid>
+    <pubDate>Sat, 12 Dec 2026 10:03:00 GMT</pubDate>
+    <link>https://lexivoya.com/en/noir/listen/#folge-4</link>
+    <description>Im ersten Licht steigen Marie und Luca hinunter an den Ort, an dem man sie gefunden hat. Der Fluss hat fast alles weggewaschen. Fast. Down into the gorge, before someone else gets there. Maries Notizbuch: lexivoya.com. Stimmen und Musik KI-generiert. Voices and music AI-generated.</description>
+    <enclosure url="https://media.lexivoya.com/salted/s01/de/salted-s01e04-de.mp3" length="18765599" type="audio/mpeg"/>
+    <itunes:duration>782</itunes:duration>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:image href="https://media.lexivoya.com/salted/podcast/salted-de-cover-3000.jpg"/>
+    <podcast:transcript url="https://media.lexivoya.com/salted/s01/de/salted-s01e04-de.vtt" type="text/vtt" language="de" rel="captions"/>
+    <podcast:chapters url="https://media.lexivoya.com/salted/s01/de/salted-s01e04-de.chapters.json" type="application/json+chapters"/>
+  </item>
+  <item>
+    <title>Sorry, Ma&#x27;am</title>
+    <itunes:title>Sorry, Ma&#x27;am</itunes:title>
+    <itunes:episode>5</itunes:episode>
+    <itunes:season>1</itunes:season>
+    <itunes:episodeType>full</itunes:episodeType>
+    <guid isPermaLink="false">lexivoya-salted-s01e05-de</guid>
+    <pubDate>Sat, 12 Dec 2026 10:04:00 GMT</pubDate>
+    <link>https://lexivoya.com/en/noir/listen/#folge-5</link>
+    <description>Eine Drohne hängt über der Schlucht, und Luca und Marie verstecken sich unter einem Felsen. Der Pfad ist zu offen, also nehmen sie den Grat, den niemand benutzt. Auf nassem Fels kehrt eine Erinnerung zurück – eine Stimme, zwei Wörter. A drone, a ridge, and two polite words. Maries Notizbuch: lexivoya.com. Stimmen und Musik KI-generiert. Voices and music AI-generated.</description>
+    <enclosure url="https://media.lexivoya.com/salted/s01/de/salted-s01e05-de.mp3" length="23685076" type="audio/mpeg"/>
+    <itunes:duration>987</itunes:duration>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:image href="https://media.lexivoya.com/salted/podcast/salted-de-cover-3000.jpg"/>
+    <podcast:transcript url="https://media.lexivoya.com/salted/s01/de/salted-s01e05-de.vtt" type="text/vtt" language="de" rel="captions"/>
+    <podcast:chapters url="https://media.lexivoya.com/salted/s01/de/salted-s01e05-de.chapters.json" type="application/json+chapters"/>
+  </item>
+  <item>
+    <title>Totgesagt</title>
+    <itunes:title>Totgesagt</itunes:title>
+    <itunes:episode>6</itunes:episode>
+    <itunes:season>1</itunes:season>
+    <itunes:episodeType>full</itunes:episodeType>
+    <guid isPermaLink="false">lexivoya-salted-s01e06-de</guid>
+    <pubDate>Sat, 12 Dec 2026 10:05:00 GMT</pubDate>
+    <link>https://lexivoya.com/en/noir/listen/#folge-6</link>
+    <description>Maries Notizbuch hat ihr einen Namen gegeben, und sie will Antworten von dem Mann, der sie gerettet hat. Dann kommt ein Quad aus dem Wald, mit einer Rangerin, Vorräten und der Lokalzeitung. A name in a notebook, and a newspaper from the valley. Maries Notizbuch: lexivoya.com. Stimmen und Musik KI-generiert. Voices and music AI-generated.</description>
+    <enclosure url="https://media.lexivoya.com/salted/s01/de/salted-s01e06-de.mp3" length="23809923" type="audio/mpeg"/>
+    <itunes:duration>992</itunes:duration>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:image href="https://media.lexivoya.com/salted/podcast/salted-de-cover-3000.jpg"/>
+    <podcast:transcript url="https://media.lexivoya.com/salted/s01/de/salted-s01e06-de.vtt" type="text/vtt" language="de" rel="captions"/>
+    <podcast:chapters url="https://media.lexivoya.com/salted/s01/de/salted-s01e06-de.chapters.json" type="application/json+chapters"/>
+  </item>
+  <item>
+    <title>Feuer</title>
+    <itunes:title>Feuer</itunes:title>
+    <itunes:episode>7</itunes:episode>
+    <itunes:season>1</itunes:season>
+    <itunes:episodeType>full</itunes:episodeType>
+    <guid isPermaLink="false">lexivoya-salted-s01e07-de</guid>
+    <pubDate>Sat, 12 Dec 2026 10:06:00 GMT</pubDate>
+    <link>https://lexivoya.com/en/noir/listen/#folge-7</link>
+    <description>Es regnet, die Vorhänge sind zu, und Luca hat versprochen, Marie alles zu erzählen. Am Feuer ergeben drei graue Steine plötzlich einen Sinn. Rain, a fire and a promise kept. Maries Notizbuch: lexivoya.com. Stimmen und Musik KI-generiert. Voices and music AI-generated.</description>
+    <enclosure url="https://media.lexivoya.com/salted/s01/de/salted-s01e07-de.mp3" length="23776798" type="audio/mpeg"/>
+    <itunes:duration>991</itunes:duration>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:image href="https://media.lexivoya.com/salted/podcast/salted-de-cover-3000.jpg"/>
+    <podcast:transcript url="https://media.lexivoya.com/salted/s01/de/salted-s01e07-de.vtt" type="text/vtt" language="de" rel="captions"/>
+    <podcast:chapters url="https://media.lexivoya.com/salted/s01/de/salted-s01e07-de.chapters.json" type="application/json+chapters"/>
+  </item>
+  <item>
+    <title>Der Partner</title>
+    <itunes:title>Der Partner</itunes:title>
+    <itunes:episode>8</itunes:episode>
+    <itunes:season>1</itunes:season>
+    <itunes:episodeType>full</itunes:episodeType>
+    <guid isPermaLink="false">lexivoya-salted-s01e08-de</guid>
+    <pubDate>Sat, 12 Dec 2026 10:07:00 GMT</pubDate>
+    <link>https://lexivoya.com/en/noir/listen/#folge-8</link>
+    <description>Ein Streit am Morgen, ein Telefon auf dem Tisch und zwei Minuten Zeit. Am Abend landet in Vancouver ein Flugzeug aus Zürich. An argument, a phone call and a plane from Zurich. Maries Notizbuch: lexivoya.com. Stimmen und Musik KI-generiert. Voices and music AI-generated.</description>
+    <enclosure url="https://media.lexivoya.com/salted/s01/de/salted-s01e08-de.mp3" length="24904531" type="audio/mpeg"/>
+    <itunes:duration>1038</itunes:duration>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:image href="https://media.lexivoya.com/salted/podcast/salted-de-cover-3000.jpg"/>
+    <podcast:transcript url="https://media.lexivoya.com/salted/s01/de/salted-s01e08-de.vtt" type="text/vtt" language="de" rel="captions"/>
+    <podcast:chapters url="https://media.lexivoya.com/salted/s01/de/salted-s01e08-de.chapters.json" type="application/json+chapters"/>
+  </item>
+  <item>
+    <title>Der Schreibtisch</title>
+    <itunes:title>Der Schreibtisch</itunes:title>
+    <itunes:episode>9</itunes:episode>
+    <itunes:season>1</itunes:season>
+    <itunes:episodeType>full</itunes:episodeType>
+    <guid isPermaLink="false">lexivoya-salted-s01e09-de</guid>
+    <pubDate>Sat, 12 Dec 2026 10:08:00 GMT</pubDate>
+    <link>https://lexivoya.com/en/noir/listen/#folge-9</link>
+    <description>Ein freundlicher Gastgeber in Vancouver stellt eine Frage zu viel. In den Bergen findet Marie den Schlüssel zu Lucas Schreibtisch. A friendly host in Vancouver asks one question too many. In the mountains, Marie finds the key to Luca&#x27;s desk. Maries Notizbuch: lexivoya.com. Stimmen und Musik KI-generiert. Voices and music AI-generated.</description>
+    <enclosure url="https://media.lexivoya.com/salted/s01/de/salted-s01e09-de.mp3" length="21282730" type="audio/mpeg"/>
+    <itunes:duration>887</itunes:duration>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:image href="https://media.lexivoya.com/salted/podcast/salted-de-cover-3000.jpg"/>
+    <podcast:transcript url="https://media.lexivoya.com/salted/s01/de/salted-s01e09-de.vtt" type="text/vtt" language="de" rel="captions"/>
+    <podcast:chapters url="https://media.lexivoya.com/salted/s01/de/salted-s01e09-de.chapters.json" type="application/json+chapters"/>
+  </item>
+  <item>
+    <title>Sturm</title>
+    <itunes:title>Sturm</itunes:title>
+    <itunes:episode>10</itunes:episode>
+    <itunes:season>1</itunes:season>
+    <itunes:episodeType>full</itunes:episodeType>
+    <guid isPermaLink="false">lexivoya-salted-s01e10-de</guid>
+    <pubDate>Sat, 12 Dec 2026 10:09:00 GMT</pubDate>
+    <link>https://lexivoya.com/en/noir/listen/#folge-10</link>
+    <description>Ein Sturm trifft das Blockhaus mitten in der Nacht. Der Strom fällt aus, in einem Schrank klingelt ein Telefon, und zwanzig Minuten lang hört niemand zu. A storm hits the cabin at night. The power fails, a phone rings in a cupboard, and for twenty minutes nobody is listening. Maries Notizbuch: lexivoya.com. Stimmen und Musik KI-generiert. Voices and music AI-generated.</description>
+    <enclosure url="https://media.lexivoya.com/salted/s01/de/salted-s01e10-de.mp3" length="20632622" type="audio/mpeg"/>
+    <itunes:duration>860</itunes:duration>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:image href="https://media.lexivoya.com/salted/podcast/salted-de-cover-3000.jpg"/>
+    <podcast:transcript url="https://media.lexivoya.com/salted/s01/de/salted-s01e10-de.vtt" type="text/vtt" language="de" rel="captions"/>
+    <podcast:chapters url="https://media.lexivoya.com/salted/s01/de/salted-s01e10-de.chapters.json" type="application/json+chapters"/>
+  </item>
+  <item>
+    <title>Flussabwärts</title>
+    <itunes:title>Flussabwärts</itunes:title>
+    <itunes:episode>11</itunes:episode>
+    <itunes:season>1</itunes:season>
+    <itunes:episodeType>full</itunes:episodeType>
+    <guid isPermaLink="false">lexivoya-salted-s01e11-de</guid>
+    <pubDate>Sat, 12 Dec 2026 10:10:00 GMT</pubDate>
+    <link>https://lexivoya.com/en/noir/listen/#folge-11</link>
+    <description>Beim ersten Licht verlassen Marie und Luca das Blockhaus. Am Fluss sucht eine Drohne das Tal ab, und in Vancouver hört Lea beim Frühstück acht Wörter, die nicht für sie bestimmt sind. At first light, Marie and Luca leave the cabin. A drone searches the river, and in Vancouver Lea hears eight words at breakfast that were not meant for her. Maries Notizbuch: lexivoya.com. Stimmen und Musik KI-generiert. Voices and music AI-generated.</description>
+    <enclosure url="https://media.lexivoya.com/salted/s01/de/salted-s01e11-de.mp3" length="20030080" type="audio/mpeg"/>
+    <itunes:duration>834</itunes:duration>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:image href="https://media.lexivoya.com/salted/podcast/salted-de-cover-3000.jpg"/>
+    <podcast:transcript url="https://media.lexivoya.com/salted/s01/de/salted-s01e11-de.vtt" type="text/vtt" language="de" rel="captions"/>
+    <podcast:chapters url="https://media.lexivoya.com/salted/s01/de/salted-s01e11-de.chapters.json" type="application/json+chapters"/>
+  </item>
+  <item>
+    <title>Abflug</title>
+    <itunes:title>Abflug</itunes:title>
+    <itunes:episode>12</itunes:episode>
+    <itunes:season>1</itunes:season>
+    <itunes:episodeType>full</itunes:episodeType>
+    <guid isPermaLink="false">lexivoya-salted-s01e12-de</guid>
+    <pubDate>Sat, 12 Dec 2026 10:11:00 GMT</pubDate>
+    <link>https://lexivoya.com/en/noir/listen/#folge-12</link>
+    <description>Um zwei Uhr warten zwei schwarze Autos: eines vor einer Rangerstation, eines vor Leas Hotel in Vancouver. Das Finale der ersten Staffel. At two o&#x27;clock, two black cars are waiting: one at a ranger station, one outside Lea&#x27;s hotel in Vancouver. The season one finale. Maries Notizbuch: lexivoya.com. Stimmen und Musik KI-generiert. Voices and music AI-generated.</description>
+    <enclosure url="https://media.lexivoya.com/salted/s01/de/salted-s01e12-de.mp3" length="18868386" type="audio/mpeg"/>
+    <itunes:duration>786</itunes:duration>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:image href="https://media.lexivoya.com/salted/podcast/salted-de-cover-3000.jpg"/>
+    <podcast:transcript url="https://media.lexivoya.com/salted/s01/de/salted-s01e12-de.vtt" type="text/vtt" language="de" rel="captions"/>
+    <podcast:chapters url="https://media.lexivoya.com/salted/s01/de/salted-s01e12-de.chapters.json" type="application/json+chapters"/>
+  </item>
+</channel>
+</rss>

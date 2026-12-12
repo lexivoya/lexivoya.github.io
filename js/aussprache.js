@@ -228,8 +228,8 @@
   // ---------------------------------------------------------------- Stufe 2: Wurde ich verstanden? (Spracherkennung des Browsers)
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   const gross = /^[A-ZÀ-ÞÁÉÍÓÚÑ]/;
-  function woerter(s) {
-    return s.toLowerCase().replace(/[’‘`´]/g, "'").replace(/\bi'm\b/g, 'i am').replace(/\bwhat's\b/g, 'what is').replace(/\bthat's\b/g, 'that is')
+  function woerter(s) {                                // ss = ß (Entscheid Andreas Reinert 2026-12-04)
+    return s.toLowerCase().replace(/[ßẞ]/g, 'ss').replace(/[’‘`´]/g, "'").replace(/\bi'm\b/g, 'i am').replace(/\bwhat's\b/g, 'what is').replace(/\bthat's\b/g, 'that is')
       .normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z' ]+/g, ' ').replace(/'/g, '').split(/\s+/).filter(Boolean);
   }
   function zielWoerter(text) {                         // Namen zählen nicht mit: groß geschrieben und nicht am Satzanfang (außer „I“, „I'm“),

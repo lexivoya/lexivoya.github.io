@@ -29,8 +29,20 @@
   }
   const gemerkt = L.videoZeit(F.id), fortsetzen = gemerkt > 15 && gemerkt < (F.dauer || 1e9) * .95;
   const mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
-  if (fortsetzen) box.querySelector('.laden .knopf').textContent = `Weiter ab ${mmss(gemerkt)}`;
-  box.querySelector('.laden').addEventListener('click', () => laden(fortsetzen ? gemerkt : 0));
+  // Sprungmarke «#t=<Sekunden>» (Kapiteltest «Wiederholen ab m:ss», Nachtrag 08.12.2026): nur Startzeit für den Klick auf Play.
+  // Der Player lädt weiterhin erst nach dem Klick (nie Ton ohne Klick); der Knopf zeigt «Ab m:ss ansehen». Ein gültiger Anker hat
+  // Vorrang vor der gemerkten Stelle.
+  const sprung = () => { const m = /^#t=(\d{1,5})$/.exec(location.hash); const t = m ? +m[1] : null; return t != null && t < (F.dauer || 1e9) ? t : null; };
+  const startZeit = () => { const t = sprung(); return t != null ? t : fortsetzen ? gemerkt : 0; };
+  const knopfText = () => {
+    const k = box.querySelector('.laden .knopf'); if (!k) return;
+    if (!k.dataset.text) k.dataset.text = k.textContent;
+    const t = sprung(); k.textContent = t != null ? `Ab ${mmss(t)} ansehen` : fortsetzen ? `Weiter ab ${mmss(gemerkt)}` : k.dataset.text;
+  };
+  knopfText();
+  if (sprung() != null) box.scrollIntoView({ block: 'center' });
+  addEventListener('hashchange', () => { knopfText(); if (sprung() != null) box.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+  box.querySelector('.laden').addEventListener('click', () => laden(startZeit()));
   // Eine-Tonquelle-Regel: Das Video pausiert, sobald eine andere Quelle startet (Aufnahme, Vorbild, Wort). Das Promise löst
   // sich erst, wenn der Player wirklich steht (höchstens 800 ms), damit kein Video-Ton in eine Aufnahme läuft.
   L.tonquelle('video', () => new Promise(fertig => {
@@ -40,6 +52,10 @@
     const uhr = setInterval(() => { if ((st() !== 1 && st() !== 3) || Date.now() - t0 > 800) { clearInterval(uhr); fertig(); } }, 40);
   }));
   document.querySelectorAll('[data-zeit]').forEach(b => b.addEventListener('click', () => { laden(+b.dataset.zeit); box.scrollIntoView({ behavior: 'smooth', block: 'center' }); }));
+  // Mitlesen-Entwurf (mitlesen.js, Schalter CHINWAG_MITLESEN): liest die Videozeit; Springen per Klick-Handler hier (Ton-Wache: Player-Laden nur aus Klicks)
+  L.videoJetzt = () => (player && player.getCurrentTime ? player.getCurrentTime() : null);
+  const mlZeilen = document.getElementById('ml-lines');   // Tipp auf einen Satz = wie ein Kapitel-Knopf (Klick → Video springt)
+  if (mlZeilen) mlZeilen.addEventListener('click', e => { const u = e.target.closest('[data-t]'); if (u) laden(+u.dataset.t); });
   let gemerktUm = 0;
   function laufen() { stopp(); uhr = setInterval(pruefeZeit, 250); L.aktivitaet(F.id, 'player'); }
   function stopp() { clearInterval(uhr); uhr = null; }

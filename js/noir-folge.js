@@ -7,9 +7,11 @@
   const L = window.Lernstand, D = L.daten, $ = s => document.querySelector(s);
   const F = D.folgen.find(f => f.id === document.body.dataset.folge);
   let player = null, uhr = null, maxZeit = 0, gemerktUm = 0;
+  // Folgenseite ohne Player oder ohne Lernstand-Eintrag: nichts zu tun
+  const box = $('#player');
+  if (!F || !box) return;
 
   // ---------------------------------------------------------------- Video: Klick zum Laden
-  const box = $('#player');
   function laden(start) {
     if (!L.erschienen(F.id)) return;
     L.exklusiv('video');   // Klick: andere Quellen stoppen

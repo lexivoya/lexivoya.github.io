@@ -1,14 +1,167 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://lexivoya.com/</loc></url>
-  <url><loc>https://lexivoya.com/kurse/</loc></url>
-  <url><loc>https://lexivoya.com/hilfe/</loc></url>
-  <url><loc>https://lexivoya.com/nutzung/</loc></url>
-  <url><loc>https://lexivoya.com/kontakt/</loc></url>
-  <url><loc>https://lexivoya.com/impressum/</loc></url>
-  <url><loc>https://lexivoya.com/datenschutz/</loc></url>
-  <url><loc>https://lexivoya.com/chinwag/folge-1/</loc></url>
-  <url><loc>https://lexivoya.com/chinwag/folge-2/</loc></url>
-  <url><loc>https://lexivoya.com/chinwag/folge-3/</loc></url>
-  <url><loc>https://lexivoya.com/chinwag/folge-4/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://lexivoya.com/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://lexivoya.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lexivoya.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lexivoya.com/"/>
+  </url>
+  <url><loc>https://lexivoya.com/kurse/</loc>
+  </url>
+  <url><loc>https://lexivoya.com/materialien/</loc>
+  </url>
+  <url><loc>https://lexivoya.com/hilfe/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://lexivoya.com/hilfe/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lexivoya.com/en/help/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lexivoya.com/hilfe/"/>
+  </url>
+  <url><loc>https://lexivoya.com/nutzung/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://lexivoya.com/nutzung/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lexivoya.com/en/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lexivoya.com/nutzung/"/>
+  </url>
+  <url><loc>https://lexivoya.com/kontakt/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://lexivoya.com/kontakt/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lexivoya.com/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lexivoya.com/kontakt/"/>
+  </url>
+  <url><loc>https://lexivoya.com/impressum/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://lexivoya.com/impressum/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lexivoya.com/en/legal-notice/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lexivoya.com/impressum/"/>
+  </url>
+  <url><loc>https://lexivoya.com/datenschutz/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://lexivoya.com/datenschutz/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lexivoya.com/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lexivoya.com/datenschutz/"/>
+  </url>
+  <url><loc>https://lexivoya.com/chinwag/folge-1/</loc>
+  </url>
+  <url><loc>https://lexivoya.com/chinwag/folge-2/</loc>
+  </url>
+  <url><loc>https://lexivoya.com/chinwag/folge-3/</loc>
+  </url>
+  <url><loc>https://lexivoya.com/chinwag/folge-4/</loc>
+  </url>
+  <url><loc>https://lexivoya.com/chinwag/folge-5/</loc>
+  </url>
+  <url><loc>https://lexivoya.com/chinwag/folge-6/</loc>
+  </url>
+  <url><loc>https://lexivoya.com/chinwag/folge-7/</loc>
+  </url>
+  <url><loc>https://lexivoya.com/noir/salted/s01e01/</loc>
+  </url>
+  <url><loc>https://lexivoya.com/en/noir/salted/s01e01/</loc>
+  </url>
+  <url><loc>https://lexivoya.com/en/noir/salted/notebook/</loc>
+  </url>
+  <url><loc>https://lexivoya.com/noir/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://lexivoya.com/noir/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lexivoya.com/en/noir/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lexivoya.com/noir/"/>
+  </url>
+  <url><loc>https://lexivoya.com/noir/salted/notizbuch/</loc>
+  </url>
+  <url><loc>https://lexivoya.com/noir/hoeren/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://lexivoya.com/noir/hoeren/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lexivoya.com/en/noir/listen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lexivoya.com/noir/hoeren/"/>
+  </url>
+  <url><loc>https://lexivoya.com/en/noir/listen/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://lexivoya.com/noir/hoeren/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lexivoya.com/en/noir/listen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lexivoya.com/noir/hoeren/"/>
+  </url>
+  <url><loc>https://lexivoya.com/noir/salted/buch/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://lexivoya.com/noir/salted/buch/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lexivoya.com/en/noir/salted/book/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lexivoya.com/noir/salted/buch/"/>
+  </url>
+  <url><loc>https://lexivoya.com/noir/salted/buch/kapitel-1/</loc>
+  </url>
+  <url><loc>https://lexivoya.com/noir/salted/buch/kapitel-2/</loc>
+  </url>
+  <url><loc>https://lexivoya.com/noir/salted/buch/kapitel-3/</loc>
+  </url>
+  <url><loc>https://lexivoya.com/noir/salted/buch/kapitel-4/</loc>
+  </url>
+  <url><loc>https://lexivoya.com/noir/salted/buch/kapitel-5/</loc>
+  </url>
+  <url><loc>https://lexivoya.com/noir/salted/buch/kapitel-6/</loc>
+  </url>
+  <url><loc>https://lexivoya.com/noir/salted/buch/kapitel-7/</loc>
+  </url>
+  <url><loc>https://lexivoya.com/noir/salted/buch/kapitel-8/</loc>
+  </url>
+  <url><loc>https://lexivoya.com/noir/salted/buch/kapitel-9/</loc>
+  </url>
+  <url><loc>https://lexivoya.com/noir/salted/buch/kapitel-10/</loc>
+  </url>
+  <url><loc>https://lexivoya.com/noir/salted/buch/kapitel-11/</loc>
+  </url>
+  <url><loc>https://lexivoya.com/noir/salted/buch/kapitel-12/</loc>
+  </url>
+  <url><loc>https://lexivoya.com/en/noir/salted/book/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://lexivoya.com/noir/salted/buch/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lexivoya.com/en/noir/salted/book/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lexivoya.com/noir/salted/buch/"/>
+  </url>
+  <url><loc>https://lexivoya.com/en/noir/salted/book/chapter-1/</loc>
+  </url>
+  <url><loc>https://lexivoya.com/en/noir/salted/book/chapter-2/</loc>
+  </url>
+  <url><loc>https://lexivoya.com/en/noir/salted/book/chapter-3/</loc>
+  </url>
+  <url><loc>https://lexivoya.com/en/noir/salted/book/chapter-4/</loc>
+  </url>
+  <url><loc>https://lexivoya.com/en/noir/salted/book/chapter-5/</loc>
+  </url>
+  <url><loc>https://lexivoya.com/en/noir/salted/book/chapter-6/</loc>
+  </url>
+  <url><loc>https://lexivoya.com/en/noir/salted/book/chapter-7/</loc>
+  </url>
+  <url><loc>https://lexivoya.com/en/noir/salted/book/chapter-8/</loc>
+  </url>
+  <url><loc>https://lexivoya.com/en/noir/salted/book/chapter-9/</loc>
+  </url>
+  <url><loc>https://lexivoya.com/en/noir/salted/book/chapter-10/</loc>
+  </url>
+  <url><loc>https://lexivoya.com/en/noir/salted/book/chapter-11/</loc>
+  </url>
+  <url><loc>https://lexivoya.com/en/noir/salted/book/chapter-12/</loc>
+  </url>
+  <url><loc>https://lexivoya.com/en/noir/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://lexivoya.com/noir/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lexivoya.com/en/noir/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lexivoya.com/noir/"/>
+  </url>
+  <url><loc>https://lexivoya.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://lexivoya.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lexivoya.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lexivoya.com/"/>
+  </url>
+  <url><loc>https://lexivoya.com/en/help/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://lexivoya.com/hilfe/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lexivoya.com/en/help/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lexivoya.com/hilfe/"/>
+  </url>
+  <url><loc>https://lexivoya.com/en/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://lexivoya.com/kontakt/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lexivoya.com/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lexivoya.com/kontakt/"/>
+  </url>
+  <url><loc>https://lexivoya.com/en/terms-of-use/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://lexivoya.com/nutzung/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lexivoya.com/en/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lexivoya.com/nutzung/"/>
+  </url>
+  <url><loc>https://lexivoya.com/en/legal-notice/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://lexivoya.com/impressum/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lexivoya.com/en/legal-notice/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lexivoya.com/impressum/"/>
+  </url>
+  <url><loc>https://lexivoya.com/en/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://lexivoya.com/datenschutz/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lexivoya.com/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lexivoya.com/datenschutz/"/>
+  </url>
 </urlset>
