@@ -85,3 +85,4 @@
 /* Nachtrag W3 (07.12.2026): dezenter Hinweis unter der Sprachwahl, nur solange die Lernsprache läuft */
 .hb-tipp{font-size:13px;color:var(--dim);margin:8px 0 0}
 .hb-tipp[hidden]{display:none}
+.hb-podcast{margin:14px 0 8px}

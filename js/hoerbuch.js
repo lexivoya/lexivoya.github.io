@@ -33,7 +33,8 @@
   let zentrierT = null, progT = null;
   let fs = +(lesen(FS) || 24), tempo = +(lesen(TEMPO) || 1), bildIdx = -1, ebene = 0, laufend = false, zuletztGemerkt = 0;
   if (![20, 24, 29].includes(fs)) fs = 24;
-  if (![0.9, 1, 1.1].includes(tempo)) tempo = 1;
+  // Tempo-Stufen 0,75 / 1,0 / 1,25 (Auftrag 2026-12-14-01, vorher 0,9/1,1 ohne hörbaren Unterschied); alte Werte → 1,0
+  if (![0.75, 1, 1.25].includes(tempo)) tempo = 1;
   let cache = {};
 
   // ---------------------------------------------------------------- Tonquelle (eine auf der Seite)
@@ -45,6 +46,7 @@
     if (a) return a;
     a = document.createElement('audio');                // erst nach dem ersten Klick im Dokument (vorher kein Abruf)
     a.preload = 'none';
+    a.preservesPitch = true; a.mozPreservesPitch = true; a.webkitPreservesPitch = true;   // Tonhöhe bleibt bei jedem Tempo
     a.addEventListener('play', () => {
       // nur direkt nach einer Nutzer-Aktion: Klick/Tipp auf der Seite oder Medien-Taste des Geräts (Media Session)
       if (!L.tonErlaubt() && performance.now() - msAktion > 3000) { a.pause(); return; }

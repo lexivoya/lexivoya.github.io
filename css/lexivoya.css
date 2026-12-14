@@ -561,6 +561,17 @@ body.noir .abo{margin-top:1rem;}
 .sprachhinweis .sh-zu{min-width:44px; min-height:44px; border:0; background:none; font-size:1.5rem; line-height:1; color:var(--ink-soft);}
 /* NOIR: Menü ohne „Loslegen“ des Anfängerkurses (Sichtung 03.12.2026); Reihe ohne hängenden Gedankenstrich */
 @media (max-width:640px){ body.noir .nav nav{grid-template-columns:auto auto auto; justify-content:start; gap:1.4rem;} }
+/* «NOIR» im Hauptmenü (Auftrag 2026-12-14-01): eine Spalte mehr im Handy-Raster, das Menü bricht nicht um */
+@media (max-width:640px){
+  .nav nav.mit-noir{grid-template-columns:auto auto minmax(0,1fr) auto auto;}
+  body.noir .nav nav.mit-noir, html[lang="en"] .nav nav.mit-noir{grid-template-columns:repeat(4,auto); justify-content:start; gap:1.1rem;}
+}
+@media (max-width:360px){ .nav nav.mit-noir{gap:.5rem;} body.noir .nav nav.mit-noir, html[lang="en"] .nav nav.mit-noir{gap:.8rem;} }
+/* sehr schmal (< 340 px, z. B. iPhone SE 1): die Links bleiben in einer Zeile, «Loslegen» bekommt die ganze Breite darunter */
+@media (max-width:339px){
+  .nav nav.mit-noir{grid-template-columns:repeat(4,auto); justify-content:start;}
+  .nav nav.mit-noir a.weiter{grid-column:1 / -1; grid-row:2;}
+}
 .reihe-teil{white-space:nowrap;}
 /* Englische Startseite: Kopf ohne Bild */
 .hero-en{grid-template-columns:1fr; max-width:46rem;}
