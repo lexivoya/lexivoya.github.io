@@ -99,11 +99,14 @@
     });
     document.querySelectorAll('[data-folge-bis]').forEach(el => { el.hidden = erschienen(el.dataset.folgeBis); });
     KURSE.forEach(k => {
-      const f = fenster(k.serie), n = f.erschienen.length, erste = f.angekuendigt[0];
+      const f = fenster(k.serie), fk = f, n = f.erschienen.length, erste = f.angekuendigt[0];
       document.querySelectorAll(`[data-online="${k.serie}"]`).forEach(el => {
         el.textContent = `${n} ${n === 1 ? 'Folge' : 'Folgen'} online` + (k.folgen_geplant ? ` · ${k.folgen_geplant} geplant` : '');
       });
       document.querySelectorAll(`ol[data-folgenliste="${k.serie}"]`).forEach(ol => {
+        // Kursseite mit Stufen (Auftrag 2026-12-15-09): je Kapitel eine Liste, nur mit den Folgen dieses Kapitels
+        const nur = ol.dataset.kapitelFolgen != null ? new Set(ol.dataset.kapitelFolgen.split(' ').filter(Boolean)) : null;
+        const f = nur ? { erschienen: fk.erschienen.filter(e => nur.has(e.id)), angekuendigt: fk.angekuendigt.filter(e => nur.has(e.id)) } : fk;
         const soll = f.erschienen.map(e => 'e' + e.nr).concat(f.angekuendigt.map(e => 'a' + e.nr)).join(' ');
         const ist = [...ol.children].map(li => {
           if (li.dataset.ankuendigung) return 'a' + li.dataset.ankuendigung;
@@ -229,6 +232,12 @@
     kurs(serie) { return KURSE.find(k => k.serie === serie); },
     folgeKontext(id) { const f = FOLGE(id), k = L.kurs(f.kurs); return `${k.sprache} · ${k.niveau} · Folge ${f.nr}`; },
     folgeLabel(id) { return `${L.folgeKontext(id)} — ${FOLGE(id).titel}`; },
+    // Stufe und Kapitel einer Folge (Auftrag 2026-12-15-09): {stufe, nr, von, titel, id} oder null (Kurs ohne Stufen)
+    kapitelVon(id) {
+      for (const k of KURSE) for (const s of k.stufen || []) for (const kap of s.kapitel)
+        if (kap.folgen.includes(id)) return { stufe: s.stufe, nr: kap.nr, von: s.kapitel.length, titel: kap.titel, id: kap.id };
+      return null;
+    },
     kursWoerter(serie) { return L.kurs(serie).folgen.flatMap(id => FOLGE(id).woerter); },
     aktivitaet(folgeId, abschnitt) {                     // zuletzt bearbeitete Stelle: Kurs, Folge, Abschnitt (Anker)
       const f = FOLGE(folgeId); if (!f) return;
@@ -246,7 +255,9 @@
       const k = L.kurs(serie), st = L.kursStand(serie), z = S.kurse[serie];
       // Vor dem ersten Termin: noch keine Lektion → zur Kurs-Karte mit den Ankündigungen (keine Lektion verlinken)
       if (!k.folgen.length) return { wort: 'Loslegen', ziel: k.sprache, href: `/kurse/#${serie}`, titel: `${k.sprache} · ${k.niveau} · ${k.name}`, keine: true };
-      const zu = (wort, id, anker) => ({ wort, ziel: `${k.sprache} · Folge ${FOLGE(id).nr}`, href: FOLGE(id).url + (anker ? '#' + anker : ''), titel: L.folgeLabel(id), folge: id });
+      // Weiterlernen geht der Reihe nach über Kapitel- und Stufengrenzen (Reihenfolge der Folgen = Reihenfolge der Kapitel, Stufen-Wache)
+      const kapText = id => { const c = L.kapitelVon(id); return c ? ` (${c.stufe} · Kapitel ${c.nr} von ${c.von}: ${c.titel})` : ''; };
+      const zu = (wort, id, anker) => ({ wort, ziel: `${k.sprache} · Folge ${FOLGE(id).nr}`, href: FOLGE(id).url + (anker ? '#' + anker : ''), titel: L.folgeLabel(id) + kapText(id), folge: id });
       if (!st.aktiv) return zu('Loslegen', k.folgen[0]);
       if (st.offen) return zu('Weiter', st.offen, z && z.folge === st.offen ? z.abschnitt : null);
       if (L.faellige(L.kursWoerter(serie)).length) return { wort: 'Wiederholen', ziel: k.sprache, href: '/heft/#wiederholen', titel: `${k.sprache} · ${k.niveau}: Wörter wiederholen` };

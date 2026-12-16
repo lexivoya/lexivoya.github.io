@@ -255,6 +255,42 @@ h3 .h-kontext{font-size:.72em;}
 .vormerk-zeile{margin:1rem 0 0; font-size:.95rem;}
 #naechste-folge .vormerk-zeile{margin:0; font-size:1.05rem;}
 .kurs-karte .ctas{margin-top:1.1rem;}
+/* Stufe → Kapitel → Folge (Auftrag 2026-12-15-09): Reiter A1 · A2 · B1 · B2, Stufen-Abschnitte, Kapitel-Akkordeon (<details>);
+   Handy 320–390 px ohne Querscrollen (Reiter brechen um, Kopfzeilen umbrechen, nichts mit fester Breite) */
+.kurs-wo{margin:.45rem 0 0; font-weight:700; color:var(--accent);}
+.kurs-wo:empty{display:none;}
+.stufen-reiter{margin:1.1rem 0 0;}
+.stufen-reiter ul{display:flex; flex-wrap:wrap; gap:.45rem; margin:0; padding:0; list-style:none;}
+.stufen-reiter a,.stufen-reiter .reiter-leer{display:inline-flex; align-items:baseline; gap:.35rem; padding:.3rem .85rem; border-radius:999px; border:1.8px solid var(--line); font-weight:700; text-decoration:none; color:var(--ink); background:var(--paper);}
+.stufen-reiter a:focus-visible{outline:3px solid var(--accent); outline-offset:2px;}
+.stufen-reiter a:hover{border-color:var(--accent); color:var(--accent);}
+.stufen-reiter .reiter-leer{border-style:dashed; border-color:color-mix(in srgb, var(--line) 45%, transparent); color:var(--ink-soft); font-weight:600;}
+.stufen-reiter small{font-weight:500; font-size:.8rem;}
+.stufe{margin-top:1.4rem; padding:0; scroll-margin-top:5rem;}   /* ohne Seiten-Abstand von section (vorlage.css) */
+.stufe.leer{margin-top:1rem;}
+.stufe-kopf{display:flex; flex-wrap:wrap; align-items:baseline; gap:.2rem .9rem; border-bottom:2px solid var(--line); padding-bottom:.3rem;}
+.stufe-kopf h3{margin:0; font-size:1.3rem;}
+.stufe-stand{margin:0; font-size:.92rem; color:var(--ink-soft);}
+.stufe-pokal .kt-sterne{margin-left:.4rem;}
+.stufe-leer{margin:.6rem 0 0; color:var(--ink-soft); font-style:italic;}
+.stufe.leer .stufe-kopf{border-bottom-style:dashed; border-color:color-mix(in srgb, var(--line) 45%, transparent);}
+.stufe.leer h3{color:var(--ink-soft);}
+.kapitel{margin-top:.7rem;}
+.kapitel details{border:1.8px solid color-mix(in srgb, var(--line) 55%, transparent); border-radius:10px; background:var(--paper); padding:0 .9rem;}
+.kapitel summary{display:flex; flex-wrap:wrap; align-items:baseline; gap:.15rem .8rem; padding:.7rem 0; cursor:pointer; list-style:none;}
+.kapitel summary::-webkit-details-marker{display:none;}
+.kapitel summary::before{content:"▸"; font-weight:700; color:var(--accent); width:1rem; flex:none;}
+.kapitel details[open] > summary::before{content:"▾";}
+.kapitel summary:focus-visible{outline:3px solid var(--accent); outline-offset:2px; border-radius:6px;}
+.kapitel .kap-titel{margin:0; font-size:1.08rem; font-weight:700; min-width:0; overflow-wrap:anywhere;}
+.kapitel .kap-stand{font-size:.9rem; color:var(--ink-soft);}
+.kapitel.fertig .kap-stand{color:var(--ok); font-weight:700;}
+.kapitel.fertig .kap-stand::after{content:" ✓";}
+.kapitel details > .folgen-liste{margin:.2rem 0 1rem;}
+.kap-leer{margin:0; padding:.55rem .9rem; border:1.5px dashed color-mix(in srgb, var(--line) 40%, transparent); border-radius:10px; color:var(--ink-soft); display:flex; flex-wrap:wrap; gap:.15rem .8rem; align-items:baseline;}
+.kap-leer .kap-titel{font-weight:600;}
+.kap-stern .kt-sterne{font-size:1.05rem;}
+@media (max-width:30rem){ .kapitel details{padding:0 .5rem;} .kap-leer{padding:.5rem .6rem;} }
 
 /* Installierte App (Home-Bildschirm): eigener Speicher → Hinweis; sichere Ränder unten (Home-Indikator) */
 .app-hinweis{max-width:46rem; margin:1.2rem auto 0; width:calc(100% - 32px); border-color:var(--accent);}
