@@ -2,7 +2,7 @@
 
 > Lexivoya erzählt fortlaufende Serien zum Sprachenlernen. Heute online: CHINWAG, Englisch für Deutschsprachige ab null (A1), mit Video, Wortmomenten, Quiz, Vokabelblatt und Anki-Deck. Kostenlos, ohne Konto, ohne Tracking.
 
-Lexivoya is a free language-learning project from Switzerland. The courses are made for German speakers (explanations in German); an English overview is at https://lexivoya.com/en/. The voices are AI-generated and labelled as such.
+Lexivoya is a free language-learning project from Switzerland. The courses are made for German speakers (explanations in German); an English overview is at https://lexivoya.com/en/, and SCHNACK, a German course for English speakers, is at https://lexivoya.com/en/schnack/. The voices are AI-generated and labelled as such.
 
 ## Start und Kurse (Deutsch)
 
@@ -39,6 +39,8 @@ Lexivoya is a free language-learning project from Switzerland. The courses are m
 
 - [Lexivoya in English](https://lexivoya.com/en/): Overview in English.
 - [Help & FAQ](https://lexivoya.com/en/help/): Common questions in English.
+- [SCHNACK: learn German with a story](https://lexivoya.com/en/schnack/): German for English speakers (A1): the ongoing story of Maya in Berlin, episode by episode.
+- [SCHNACK, episode 1: Hallo, Berlin!](https://lexivoya.com/en/schnack/episode-1/): Summary, chapters, word sheet with audio, quiz and pronunciation practice.
 - [SALTED audiobook in German](https://lexivoya.com/en/noir/listen/): A thriller in German for advanced learners, with the text running along and an English translation.
 - [Lexivoya NOIR: SALTED in German](https://lexivoya.com/en/noir/): A business thriller in German for advanced learners: film, audiobook and e-book.
 - [SALTED, episode 1: Der Sturz](https://lexivoya.com/en/noir/salted/s01e01/): Summary, chapters, previously and word sheet of the German episode.
