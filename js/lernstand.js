@@ -7,7 +7,10 @@
    Speicher → einmaliger Hinweis mit dem Export/Import-Weg; Export dort über das Teilen-Menü. */
 (function () {
   'use strict';
-  const KEY = 'lexivoya.lernstand.v1', THEMA = 'lexivoya.thema';
+  // Lernstand je Welt (Auftrag 2026-12-16-02d3b, Befund Andreas Reinert 17.12.2026): die deutsche Welt („Mein Heft“, Englisch lernen)
+  // und die englische Welt („My notebook“, SCHNACK: Deutsch lernen) haben je einen eigenen Speicher und mischen nie Wörter.
+  const WELT = document.documentElement.lang === 'en' ? 'en' : 'de', EN = WELT === 'en';
+  const KEY = EN ? 'lexivoya.en.lernstand.v1' : 'lexivoya.lernstand.v1', THEMA = 'lexivoya.thema';
   const INTERVALL = [0, 1, 2, 4, 8, 16];
   const DATEN = JSON.parse(document.getElementById('lexivoya-daten').textContent);
   const pad = n => String(n).padStart(2, '0');
@@ -20,7 +23,10 @@
     const j = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
     return `${t.getUTCFullYear()}-W${pad(Math.ceil(((t - j) / 864e5 + 1) / 7))}`;
   }
-  const leer = () => ({ version: 1, woerter: {}, folgen: {}, ziel: { proWoche: null, pausen: [], einheiten: {} }, quizFehler: [], aussprache: {}, kurse: {}, video: {} });
+  const leer = () => ({ version: 1, woerter: {}, folgen: {}, ziel: { proWoche: null, pausen: [], einheiten: {} }, quizFehler: [], aussprache: {}, kurse: {}, video: {}, notiz: {} });
+  // Zielsprache der Wörter: Feld, das man schreibt und hört (DE-Welt: en = Englisch; EN-Welt/SCHNACK: de = Deutsch)
+  const ZIEL = DATEN.ziel === 'de' ? 'de' : 'en', HILFE = ZIEL === 'de' ? 'en' : 'de';
+  const HEFT = EN ? '/en/notebook/' : '/heft/';
   const KURSE = DATEN.kurse, FOLGE = id => DATEN.folgen.find(f => f.id === id);
   // ---------------------------------------------------------------- Folgen nach Sendetermin (Andreas Reinert 2026-11-26)
   // Die Website zeigt nie ein noch nicht veröffentlichtes Video. Sichtbar: alle erschienenen Folgen + höchstens ZWEI
@@ -146,8 +152,24 @@
   if (APP) document.documentElement.dataset.app = 'standalone';
   let speicherOk = true;
   function laden() {
-    try { const s = localStorage.getItem(KEY); return s ? Object.assign(leer(), JSON.parse(s)) : leer(); }
-    catch (e) { speicherOk = false; return leer(); }
+    try {
+      const s = localStorage.getItem(KEY);
+      if (s) return Object.assign(leer(), JSON.parse(s));
+      return EN ? umzug() : leer();
+    } catch (e) { speicherOk = false; return leer(); }
+  }
+  // Einmaliger Umzug in die englische Welt (bis 17.12.2026 lag die SCHNACK-Videostelle im deutschen Lernstand und die Übungs-Marken
+  // unter lexivoya.schnack.ueben): nur Einträge der Folgen dieser Welt, nichts aus dem deutschen Heft; der deutsche Stand bleibt.
+  function umzug() {
+    const n = leer(), ids = new Set(DATEN.folgen.map(f => f.id)), woerter = new Set(Object.keys(DATEN.woerter));
+    try {
+      const alt = JSON.parse(localStorage.getItem('lexivoya.lernstand.v1') || '{}') || {};
+      for (const [id, t] of Object.entries(alt.video || {})) if (ids.has(id)) n.video[id] = t;
+      const marken = JSON.parse(localStorage.getItem('lexivoya.schnack.ueben') || '{}') || {};
+      for (const [id, m] of Object.entries(marken)) if (woerter.has(id) && (m === 'gut' || m === 'nochmal')) n.aussprache[id] = { urteil: m === 'gut' ? 'gut' : 'ueben', datum: heute() };
+      if (Object.keys(n.video).length || Object.keys(n.aussprache).length) localStorage.setItem(KEY, JSON.stringify(n));
+    } catch (e) {}
+    return n;
   }
   let S = laden();
   function sichern() {
@@ -156,7 +178,7 @@
   }
 
   const L = {
-    daten: DATEN, heute, woche,
+    daten: DATEN, heute, woche, welt: WELT, zielFeld: ZIEL, hilfeFeld: HILFE, heftUrl: HEFT,
     get speicherOk() { return speicherOk; },
     wort(id) { return S.woerter[id] || { box: 0, faellig: null, richtig: 0, falsch: 0 }; },
     tinte(id) { const b = L.wort(id).box; return b >= 3 ? 'fest' : b >= 1 ? 'geuebt' : 'neu'; },
@@ -200,17 +222,22 @@
       sichern();
     },
     ausspracheUeben() { return Object.keys(S.aussprache).filter(id => S.aussprache[id].urteil === 'ueben'); },
+    // My notebook (englische Welt): Wörter stehen dort erst, wenn man sie auf der Folgenseite mit «Add to notebook» holt
+    inNotiz(id) { return !!S.notiz[id]; },
+    notizHinzu(ids) { let n = 0; for (const id of ids) if (DATEN.woerter[id] && !S.notiz[id]) { S.notiz[id] = heute(); n++; } if (n) sichern(); return n; },
+    notizWoerter(serie) { return L.kursWoerter(serie).filter(id => S.notiz[id]); },
     einheit() { const w = woche(); S.ziel.einheiten[w] = (S.ziel.einheiten[w] || 0) + 1; sichern(); },
     ziel() { const w = woche(); return { proWoche: S.ziel.proWoche, diese: S.ziel.einheiten[w] || 0, pause: S.ziel.pausen.includes(w) }; },
     zielSetzen(n) { S.ziel.proWoche = n; sichern(); },
     pauseUmschalten() { const w = woche(); S.ziel.pausen = S.ziel.pausen.includes(w) ? S.ziel.pausen.filter(x => x !== w) : [...S.ziel.pausen, w]; sichern(); },
     exportieren() {
-      const name = `lexivoya-lernstand-${heute()}.json`, inhalt = JSON.stringify({ app: 'lexivoya', exportiert: new Date().toISOString(), lernstand: S }, null, 1);
+      const name = EN ? `lexivoya-notebook-${heute()}.json` : `lexivoya-lernstand-${heute()}.json`;
+      const inhalt = JSON.stringify({ app: 'lexivoya', welt: WELT, exportiert: new Date().toISOString(), lernstand: S }, null, 1);
       const blob = new Blob([inhalt], { type: 'application/json' });
       // Installierte App (iOS): ein Datei-Download hat dort keinen sicheren Rückweg → Teilen-Menü („In Dateien sichern“)
       if (APP && typeof File === 'function' && navigator.canShare) {
         const datei = new File([inhalt], name, { type: 'application/json' });
-        if (navigator.canShare({ files: [datei] })) return navigator.share({ files: [datei], title: 'Lexivoya-Lernstand' }).then(() => 'geteilt', e => (e && e.name === 'AbortError' ? 'abgebrochen' : Promise.reject(e)));
+        if (navigator.canShare({ files: [datei] })) return navigator.share({ files: [datei], title: EN ? 'Lexivoya notebook' : 'Lexivoya-Lernstand' }).then(() => 'geteilt', e => (e && e.name === 'AbortError' ? 'abgebrochen' : Promise.reject(e)));
       }
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
       document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
@@ -219,18 +246,21 @@
     importieren(datei) {
       return datei.text().then(t => {
         const d = JSON.parse(t), neu = d && d.app === 'lexivoya' ? d.lernstand : null;
-        if (!neu || typeof neu.woerter !== 'object') throw new Error('Das ist keine Lexivoya-Lernstand-Datei.');
+        if (!neu || typeof neu.woerter !== 'object') throw new Error(EN ? 'This is not a Lexivoya notebook file.' : 'Das ist keine Lexivoya-Lernstand-Datei.');
+        // Welten mischen nie: alte Dateien (ohne «welt») stammen aus der deutschen Welt
+        if ((d.welt || 'de') !== WELT) throw new Error(EN ? 'This file comes from «Mein Heft» on the German side of Lexivoya. Load it there.'
+          : 'Diese Datei stammt aus «My notebook» der englischen Seite. Lade sie dort.');
         S = Object.assign(leer(), neu); sichern();
       });
     },
     loeschen() { S = leer(); sichern(); },
-    hatDaten() { return Object.keys(S.woerter).length > 0 || Object.keys(S.folgen).length > 0; },
+    hatDaten() { return Object.keys(S.woerter).length > 0 || Object.keys(S.folgen).length > 0 || Object.keys(S.notiz || {}).length > 0; },
 
     // ---------------------------------------------------------------- Kurse, Kurs-Kontext, Weiterlernen
     app: APP,
     erschienen, fenster, terminText,                     // Folgen nach Sendetermin, Termin in Ortszeit (siehe oben)
     kurs(serie) { return KURSE.find(k => k.serie === serie); },
-    folgeKontext(id) { const f = FOLGE(id), k = L.kurs(f.kurs); return `${k.sprache} · ${k.niveau} · Folge ${f.nr}`; },
+    folgeKontext(id) { const f = FOLGE(id), k = L.kurs(f.kurs); return `${k.sprache} · ${k.niveau} · ${EN ? 'Episode' : 'Folge'} ${f.nr}`; },
     folgeLabel(id) { return `${L.folgeKontext(id)} — ${FOLGE(id).titel}`; },
     // Stufe und Kapitel einer Folge (Auftrag 2026-12-15-09): {stufe, nr, von, titel, id} oder null (Kurs ohne Stufen)
     kapitelVon(id) {
@@ -254,14 +284,17 @@
     kursZiel(serie) {                                    // {wort, ziel, href, titel} für einen Kurs
       const k = L.kurs(serie), st = L.kursStand(serie), z = S.kurse[serie];
       // Vor dem ersten Termin: noch keine Lektion → zur Kurs-Karte mit den Ankündigungen (keine Lektion verlinken)
-      if (!k.folgen.length) return { wort: 'Loslegen', ziel: k.sprache, href: `/kurse/#${serie}`, titel: `${k.sprache} · ${k.niveau} · ${k.name}`, keine: true };
+      if (!k.folgen.length) return { wort: EN ? 'Start' : 'Loslegen', ziel: k.sprache, href: EN ? '/en/schnack/' : `/kurse/#${serie}`, titel: `${k.sprache} · ${k.niveau} · ${k.name}`, keine: true };
+      const W = EN ? { los: 'Start', weiter: 'Continue', wdh: 'Review', folge: 'Episode', kap: 'Chapter', von: 'of', woerter: 'review words' }
+        : { los: 'Loslegen', weiter: 'Weiter', wdh: 'Wiederholen', folge: 'Folge', kap: 'Kapitel', von: 'von', woerter: 'Wörter wiederholen' };
       // Weiterlernen geht der Reihe nach über Kapitel- und Stufengrenzen (Reihenfolge der Folgen = Reihenfolge der Kapitel, Stufen-Wache)
-      const kapText = id => { const c = L.kapitelVon(id); return c ? ` (${c.stufe} · Kapitel ${c.nr} von ${c.von}: ${c.titel})` : ''; };
-      const zu = (wort, id, anker) => ({ wort, ziel: `${k.sprache} · Folge ${FOLGE(id).nr}`, href: FOLGE(id).url + (anker ? '#' + anker : ''), titel: L.folgeLabel(id) + kapText(id), folge: id });
-      if (!st.aktiv) return zu('Loslegen', k.folgen[0]);
-      if (st.offen) return zu('Weiter', st.offen, z && z.folge === st.offen ? z.abschnitt : null);
-      if (L.faellige(L.kursWoerter(serie)).length) return { wort: 'Wiederholen', ziel: k.sprache, href: '/heft/#wiederholen', titel: `${k.sprache} · ${k.niveau}: Wörter wiederholen` };
-      return zu('Weiter', (z && FOLGE(z.folge) && z.folge) || k.folgen[k.folgen.length - 1], z && z.abschnitt);
+      const kapText = id => { const c = L.kapitelVon(id); return c ? ` (${c.stufe} · ${W.kap} ${c.nr} ${W.von} ${c.von}: ${c.titel})` : ''; };
+      // \u00a0 = geschütztes Leerzeichen: «Folge N» bricht nie zwischen Wort und Zahl um (Befund 18.12.2026, Menü-Wache)
+      const zu = (wort, id, anker) => ({ wort, ziel: `${k.sprache} · ${W.folge}\u00a0${FOLGE(id).nr}`, href: FOLGE(id).url + (anker ? '#' + anker : ''), titel: L.folgeLabel(id) + kapText(id), folge: id });
+      if (!st.aktiv) return zu(W.los, k.folgen[0]);
+      if (st.offen) return zu(W.weiter, st.offen, z && z.folge === st.offen ? z.abschnitt : null);
+      if (L.faellige(L.kursWoerter(serie)).length) return { wort: W.wdh, ziel: k.sprache, href: EN ? '/en/notebook/#review' : '/heft/#wiederholen', titel: `${k.sprache} · ${k.niveau}: ${W.woerter}` };
+      return zu(W.weiter, (z && FOLGE(z.folge) && z.folge) || k.folgen[k.folgen.length - 1], z && z.abschnitt);
     },
     weiterlernen() {                                     // zuletzt genutzter, nicht abgeschlossener Kurs; sonst der erste neue
       const st = KURSE.map(k => ({ k, s: L.kursStand(k.serie) })).sort((a, b) => !a.k.folgen.length - !b.k.folgen.length);   // Kurse mit erschienener Folge zuerst
@@ -286,10 +319,10 @@
   try { thema(localStorage.getItem(THEMA)); } catch (e) {}
   // ---------------------------------------------------------------- Menü „Weiterlernen“ und Weiter-Knöpfe je Kurs
   function weiterZeigen() {
-    if (!document.querySelector('a[data-weiter], a[data-weiter-kurs]')) return;   // EN-Welt, NOIR: kein Weiterlernen-Knopf (W1 2026-12-06)
+    if (!document.querySelector('a[data-weiter], a[data-weiter-kurs]') || !KURSE.length) return;   // NOIR, Welt ohne Lernkurs: kein Weiterlernen-Knopf
     const w = L.weiterlernen();
     document.querySelectorAll('a[data-weiter]').forEach(a => {
-      a.href = w.href; a.title = w.titel;
+      a.href = w.href; a.title = w.titel; if (EN) a.hidden = !!w.keine;   // EN: «Continue» erst, wenn eine Episode erschienen ist
       a.querySelector('small').textContent = w.wort + ':'; a.querySelector('span').textContent = w.ziel;
       const hier = location.pathname === w.href.split('#')[0];
       if (hier) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
@@ -408,32 +441,42 @@
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   L.schreibtest = function (box, ids, opt = {}) {
     const W = DATEN.woerter, wertet = opt.wertet !== false;
+    const T = EN ? { wort: 'Word', offen: 'left', auftrag: 'Listen and write in German what you hear.', hoeren: 'Listen', antwort: 'Your answer', was: 'What do you hear?',
+        pruefen: 'Check', weiss: "I don't know", leer: 'Write what you hear, or tap «I don\'t know».', richtig: 'Correct!', fast: 'Almost!', soSchreibt: 'This is how you write it:',
+        keinProblem: 'No problem.', noch: 'Not yet.', richtigIst: 'The answer is:', weiter: 'Next', fertigK: 'Done', geschafft: 'Done.',
+        von: (a, b) => `${a} of ${b} answers correct`, zweit: n => `; you practised ${n} word${n > 1 ? 's' : ''} a second time`,
+        spaeter: 'Words you got right come back for review in a few days; then their ink in your notebook gets darker.', zu: 'Go to «My notebook»' }
+      : { wort: 'Wort', offen: 'offen', auftrag: 'Hör zu und schreib auf Englisch, was du hörst.', hoeren: 'Anhören', antwort: 'Deine Antwort', was: 'Was hörst du?',
+        pruefen: 'Prüfen', weiss: 'Weiß ich nicht', leer: 'Schreib, was du hörst — oder tippe auf „Weiß ich nicht".', richtig: 'Richtig!', fast: 'Fast!', soSchreibt: 'So schreibt man es:',
+        keinProblem: 'Kein Problem.', noch: 'Noch nicht.', richtigIst: 'Richtig ist:', weiter: 'Weiter', fertigK: 'Fertig', geschafft: 'Geschafft.',
+        von: (a, b) => `${a} von ${b} Antworten richtig`, zweit: n => `; ${n} Wort${n > 1 ? 'e' : ''} hast du ein zweites Mal geübt`,
+        spaeter: 'Wörter, die du richtig hattest, kommen in ein paar Tagen zur Wiederholung — dann wird die Tinte im Heft kräftiger.', zu: 'Zu „Mein Heft“' };
     let reihe = ids.slice().sort(() => Math.random() - .5), nochmal = new Set(), ok = 0, gesamt = ids.length, pos = 0;
     function frage() {
       if (!reihe.length) return ende();
       const id = reihe[0], w = W[id]; pos++;
-      box.innerHTML = `<p class="zaehler">Wort ${Math.min(pos, gesamt + nochmal.size)} · ${reihe.length} offen</p>
-        <p>Hör zu und schreib auf Englisch, was du hörst.</p>
-        <div class="reihe"><button class="hoeren" type="button" aria-label="Anhören"></button>
-          <label class="sr-only" for="st-eingabe">Deine Antwort</label>
-          <input id="st-eingabe" autocomplete="off" autocapitalize="off" spellcheck="false" lang="en" placeholder="Was hörst du?"></div>
-        <div class="zeile-knoepfe"><button class="btn btn-primary btn-klein" type="button" data-a="pruefen">Prüfen</button>
-          <button class="btn btn-ghost btn-klein" type="button" data-a="weissnicht">Weiß ich nicht</button></div>
+      box.innerHTML = `<p class="zaehler">${T.wort} ${Math.min(pos, gesamt + nochmal.size)} · ${reihe.length} ${T.offen}</p>
+        <p>${T.auftrag}</p>
+        <div class="reihe"><button class="hoeren" type="button" aria-label="${T.hoeren}"></button>
+          <label class="sr-only" for="st-eingabe">${T.antwort}</label>
+          <input id="st-eingabe" autocomplete="off" autocapitalize="off" spellcheck="false" lang="${ZIEL}" placeholder="${T.was}"></div>
+        <div class="zeile-knoepfe"><button class="btn btn-primary btn-klein" type="button" data-a="pruefen">${T.pruefen}</button>
+          <button class="btn btn-ghost btn-klein" type="button" data-a="weissnicht">${T.weiss}</button></div>
         <div class="rueckmeldung" aria-live="polite"></div>`;
       const hb = box.querySelector('.hoeren'), inp = box.querySelector('input'), rm = box.querySelector('.rueckmeldung');
       hb.addEventListener('click', () => L.abspielen(w.audio, hb));
       L.abspielen(w.audio, hb);
       const pruefen = weiss => {
-        const v = weiss ? 'falsch' : L.vergleich(inp.value, w.en);
-        if (v === 'leer') { rm.innerHTML = 'Schreib, was du hörst — oder tippe auf „Weiß ich nicht".'; inp.focus(); return; }
+        const v = weiss ? 'falsch' : L.vergleich(inp.value, w[ZIEL]);
+        if (v === 'leer') { rm.innerHTML = T.leer; inp.focus(); return; }
         const richtig = v !== 'falsch';
         if (wertet) L.antwort(id, richtig);
         if (richtig) ok++; else if (!nochmal.has(id)) { nochmal.add(id); reihe.push(id); }
         reihe.shift();
-        rm.innerHTML = (v === 'richtig' ? '<span class="gut">Richtig!</span>' :
-          v === 'fast' ? `<span class="gut">Fast!</span> So schreibt man es:` : `<span class="schlecht">${weiss ? 'Kein Problem.' : 'Noch nicht.'}</span> Richtig ist:`) +
-          `<p class="loesung" lang="en">${esc(w.en)}</p><p class="muted">= ${esc(w.de)}</p>`;
-        box.querySelector('.zeile-knoepfe').innerHTML = `<button class="btn btn-primary btn-klein" type="button">${reihe.length ? 'Weiter' : 'Fertig'}</button>`;
+        rm.innerHTML = (v === 'richtig' ? `<span class="gut">${T.richtig}</span>` :
+          v === 'fast' ? `<span class="gut">${T.fast}</span> ${T.soSchreibt}` : `<span class="schlecht">${weiss ? T.keinProblem : T.noch}</span> ${T.richtigIst}`) +
+          `<p class="loesung" lang="${ZIEL}">${esc(w[ZIEL])}</p><p class="muted">= ${esc(w[HILFE])}</p>`;
+        box.querySelector('.zeile-knoepfe').innerHTML = `<button class="btn btn-primary btn-klein" type="button">${reihe.length ? T.weiter : T.fertigK}</button>`;
         const wb = box.querySelector('.zeile-knoepfe button'); wb.addEventListener('click', frage); wb.focus();
         inp.disabled = true;
       };
@@ -444,9 +487,9 @@
     }
     function ende() {
       if (wertet) L.einheit();
-      box.innerHTML = `<p class="loesung">Geschafft.</p><p>${ok} von ${gesamt + nochmal.size} Antworten richtig${nochmal.size ? `; ${nochmal.size} Wort${nochmal.size > 1 ? 'e' : ''} hast du ein zweites Mal geübt` : ''}.</p>
-        ${wertet ? '<p class="muted">Wörter, die du richtig hattest, kommen in ein paar Tagen zur Wiederholung — dann wird die Tinte im Heft kräftiger.</p>' : ''}
-        <div class="zeile-knoepfe"><a class="btn btn-ghost btn-klein" href="/heft/">Zu „Mein Heft“</a></div>`;
+      box.innerHTML = `<p class="loesung">${T.geschafft}</p><p>${T.von(ok, gesamt + nochmal.size)}${nochmal.size ? T.zweit(nochmal.size) : ''}.</p>
+        ${wertet ? `<p class="muted">${T.spaeter}</p>` : ''}
+        <div class="zeile-knoepfe"><a class="btn btn-ghost btn-klein" href="${HEFT}">${T.zu}</a></div>`;
       opt.fertig && opt.fertig();
     }
     frage();
