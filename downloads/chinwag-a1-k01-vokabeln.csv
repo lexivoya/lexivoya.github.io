@@ -1,16 +1,16 @@
 ﻿Englisch;Deutsch;Beispiel;Folge;Status
 hello;hallo;Hello, Edinburgh!;A1-K01-S01;aktiv
-good morning;guten Morgen;Good morning, Mr MacLeod!;A1-K01-S01;aktiv
 good afternoon;guten Tag (nachmittags);Good afternoon, Sofía!;A1-K01-S01;aktiv
+please;bitte;Edinburgh, please.;A1-K01-S01;aktiv
+Sorry?;Wie bitte?;Sorry? Cockburn Street?;A1-K01-S01;aktiv
+thank you;danke;Thank you, Mr MacLeod!;A1-K01-S01;aktiv
 goodbye;auf Wiedersehen;Goodbye, Mr MacLeod!;A1-K01-S01;aktiv
+good morning;guten Morgen;Good morning, Mr MacLeod!;A1-K01-S01;aktiv
 I am;ich bin;I am Sofía.;A1-K01-S01;aktiv
-my name is;mein Name ist …;My name is Sofía Marín.;A1-K01-S01;aktiv
+My name is …;mein Name ist …;My name is Sofía Marín.;A1-K01-S01;aktiv
 What's your name?;Wie heißt du? / Wie heißen Sie?;Hello! What's your name?;A1-K01-S01;aktiv
 Nice to meet you.;Freut mich.;Hello, I'm Sofía. Nice to meet you.;A1-K01-S01;aktiv
 How do you spell that?;Wie schreibt man das?;Cockburn Street? How do you spell that?;A1-K01-S01;aktiv
-Sorry?;Wie bitte?;Sorry? Cockburn Street?;A1-K01-S01;aktiv
-please;bitte;Edinburgh, please.;A1-K01-S01;aktiv
-thank you;danke;Thank you, Mr MacLeod!;A1-K01-S01;aktiv
 hi;hallo (locker);;A1-K01-S01;passiv
 bye;tschüss;;A1-K01-S01;passiv
 good evening;guten Abend;;A1-K01-S01;passiv
@@ -43,17 +43,17 @@ oh;null (beim Vorlesen von Telefonnummern);;A1-K01-S01;passiv
 the;der / die / das (bestimmter Artikel;;A1-K01-S01;passiv
 on;auf („On the I.“ = auf dem I);;A1-K01-S01;passiv
 Where are you from?;Woher kommst du? / Woher kommen Sie?;Hello! Where are you from?;A1-K01-S02;aktiv
-I am from …;ich komme aus …;Hello, I am Sofía. I am from Spain.;A1-K01-S02;aktiv
 Spain;Spanien;Valencia, Spain.;A1-K01-S02;aktiv
-Spanish;spanisch / Spanier, Spanierin;Sofía is Spanish.;A1-K01-S02;aktiv
+I am from …;ich komme aus …;Hello, I am Sofía. I am from Spain.;A1-K01-S02;aktiv
+And you?;Und du? / Und Sie?;I'm from Spain. And you?;A1-K01-S02;aktiv
 Scotland;Schottland;Hello, Scotland!;A1-K01-S02;aktiv
+Are you …?;Bist du …? / Sind Sie …?;Hello! Are you Sofía?;A1-K01-S02;aktiv
+No, I'm not.;Nein, bin ich nicht.;Are you a student? No, I'm not.;A1-K01-S02;aktiv
+Spanish;spanisch / Spanier, Spanierin;Sofía is Spanish.;A1-K01-S02;aktiv
 Scottish;schottisch / Schotte, Schottin;Mr MacLeod is Scottish.;A1-K01-S02;aktiv
 Germany;Deutschland;I'm from Germany.;A1-K01-S02;aktiv
 German;deutsch / Deutsche, Deutscher;Are you German?;A1-K01-S02;aktiv
-Are you …?;Bist du …? / Sind Sie …?;Hello! Are you Sofía?;A1-K01-S02;aktiv
 Yes, I am.;Ja, bin ich.;Are you Spanish? Yes, I am.;A1-K01-S02;aktiv
-No, I'm not.;Nein, bin ich nicht.;Are you a student? No, I'm not.;A1-K01-S02;aktiv
-And you?;Und du? / Und Sie?;I'm from Spain. And you?;A1-K01-S02;aktiv
 the sun;die Sonne;;A1-K01-S02;passiv
 a;ein / eine (unbestimmter Artikel;;A1-K01-S02;passiv
 student;Student, Studentin;;A1-K01-S02;passiv
@@ -108,7 +108,7 @@ novel;Roman;;A1-K01-S04;passiv
 shop;Laden;;A1-K01-S04;passiv
 an;ein/eine (vor Vokal: „an umbrella“);;A1-K01-S04;passiv
 umbrella;Regenschirm;;A1-K01-S04;passiv
-Tea?;Tee? (Angebot);Tea, please.;A1-K01-S04;passiv
+Tea?;Tee? (Angebot);;A1-K01-S04;passiv
 one week;eine Woche;;A1-K01-S04;passiv
 Then we'll see.;Dann sehen wir weiter.;;A1-K01-S04;passiv
 I'm reading;ich lese (Kurzform, im Gespräch);;A1-K01-S04;passiv
@@ -149,3 +149,21 @@ I'm looking for …;Ich suche …;;A1-K01-S06;passiv
 It's over there.;Es ist dort drüben.;;A1-K01-S06;passiv
 don't;nicht (verneint);;A1-K01-S06;passiv
 That's all.;Das ist alles.;;A1-K01-S06;passiv
+You alright?;Alles gut? (ein Gruß);Morning, Sofía. You alright?;A1-K01-S07;aktiv
+tired;müde;I am tired.;A1-K01-S07;aktiv
+cold;kalt;I am cold. Tea, please.;A1-K01-S07;aktiv
+How are you?;Wie geht es dir?;Good morning, Morag. How are you?;A1-K01-S07;aktiv
+I am fine, thanks.;Mir geht es gut, danke.;Yes, I am fine, thanks.;A1-K01-S07;aktiv
+Not bad.;Nicht schlecht. / Ganz okay.;How are you? Not bad.;A1-K01-S07;aktiv
+very;sehr;It is very cold.;A1-K01-S07;aktiv
+Me too.;Ich auch.;I am cold. Me too.;A1-K01-S07;aktiv
+good;gut;The tea is good.;A1-K01-S07;aktiv
+How old are you?;Wie alt bist du?;Morag, how old are you?;A1-K01-S07;aktiv
+twenty – thirty – forty – fifty – sixty – seventy – eighty – ninety – a hundred;zwanzig bis hundert;Twenty-five. Sixty-one.;A1-K01-S07;aktiv
+happy;glücklich, froh;Sofía is very happy.;A1-K01-S07;aktiv
+thanks;danke (kurz für thank you);;A1-K01-S07;passiv
+yeah;ja (locker);;A1-K01-S07;passiv
+decision;Entscheidung;;A1-K01-S07;passiv
+I'm fine, thanks.;Mir geht es gut, danke.;;A1-K01-S07;passiv
+twenty-five;fünfundzwanzig (Bauprinzip: erst der Zehner, dann die Eins);;A1-K01-S07;passiv
+sixty-one;einundsechzig;;A1-K01-S07;passiv

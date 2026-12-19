@@ -18,6 +18,7 @@ Lexivoya is a free language-learning project from Switzerland. The courses are m
 - [Englisch · A1 · Folge 4 — What are you reading?](https://lexivoya.com/chinwag/folge-4/): Sofías erster Tag im Buchladen Ink & Thistle — und Morag stellt nur eine einzige Frage. Du lernst nach der Uhrzeit zu fragen, nach Dingen zu fragen und sie zu benennen und Tee höflich anzunehmen oder abzulehnen.
 - [Englisch · A1 · Folge 5 — Monday to Sunday](https://lexivoya.com/chinwag/folge-5/): Morags Dienstplan passt auf eine kleine Karte — und Sofía lernt die ganze Woche. Du lernst die Wochentage, „today“ und „tomorrow“, den Abschied „See you on …“ und die Buchstaben B, C, D, G, P und T.
 - [Englisch · A1 · Folge 6 — Can I help you?](https://lexivoya.com/chinwag/folge-6/): Sofías erster Tag allein im Buchladen — und gleich kommt der erste Kunde. Du lernst, Hilfe anzubieten, zu sagen, was du suchst und wo etwas ist, höflich Nein zu sagen und um Buchstabieren zu bitten. Dazu die Buchstaben F, L, M, N, S und „double“.
+- [Englisch · A1 · Folge 7 — You alright?](https://lexivoya.com/chinwag/folge-7/): Freitag in Edinburgh: Mr MacLeod fragt „You alright?“ und ist schon weg, bevor Sofía antworten kann. Du lernst, nach dem Befinden zu fragen und zu antworten, nach dem Alter zu fragen und die Zehner bis hundert.
 
 ## Lexivoya NOIR
 
@@ -41,6 +42,7 @@ Lexivoya is a free language-learning project from Switzerland. The courses are m
 - [Help & FAQ](https://lexivoya.com/en/help/): Common questions in English.
 - [SCHNACK: learn German with a story](https://lexivoya.com/en/schnack/): German for English speakers (A1): the ongoing story of Maya in Berlin, episode by episode.
 - [SCHNACK, episode 1: Hallo, Berlin!](https://lexivoya.com/en/schnack/episode-1/): Summary, chapters, word sheet with audio, quiz and pronunciation practice.
+- [SCHNACK: materials to download](https://lexivoya.com/en/materials/): Vocabulary sheet (PDF), Anki deck with German audio and spreadsheet (CSV) for every chapter, free.
 - [SALTED audiobook in German](https://lexivoya.com/en/noir/listen/): A thriller in German for advanced learners, with the text running along and an English translation.
 - [Lexivoya NOIR: SALTED in German](https://lexivoya.com/en/noir/): A business thriller in German for advanced learners: film, audiobook and e-book.
 - [SALTED, episode 1: Der Sturz](https://lexivoya.com/en/noir/salted/s01e01/): Summary, chapters, previously and word sheet of the German episode.

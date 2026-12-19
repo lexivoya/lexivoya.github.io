@@ -16,10 +16,30 @@
   const L = window.Lernstand;
   const DATEI = /\.(apkg|csv|pdf)$/i;
   const TYP = { apkg: 'application/octet-stream', csv: 'text/csv', pdf: 'application/pdf' };
-  const ART = {
+  // Texte je Welt (englische Welt seit 2026-12-18: /en/materials/, SCHNACK-Episoden). Schliessen/Zurück stehen als ganzer Knopf
+  // hier, die Download-Wache in bauen.py prüft sie wörtlich.
+  const T = document.documentElement.lang === 'en' ? {
+    apkg: { titel: 'Words as an Anki deck', text: 'Tap «Share / Save…» and choose <b>«AnkiMobile»</b> (or «Open in AnkiMobile») to add the cards to Anki. Without Anki: <b>«Save to Files»</b>.' },
+    csv: { titel: 'Words as a spreadsheet (CSV)', text: 'Tap «Share / Save…» and choose for example <b>«Save to Files»</b> or a spreadsheet app like Numbers.' },
+    pdf: { titel: 'Vocabulary sheet (PDF)' },
+    teilen: 'Share / Save…', drucken: 'Share / Print', laden: 'Download file', ladenKurz: 'Download', laedt: 'Loading …', nochmal: 'Try again',
+    schliessen: '<button class="btn btn-ghost" type="button" data-schliessen>Close</button>',
+    zurueck: '<button class="btn btn-ghost btn-klein" type="button" data-schliessen><span aria-hidden="true">←</span> Back</button>',
+    fehler: 'The file could not be loaded. Please check your internet connection.', fertig: '✓ Shared. You can close this sheet now.',
+    abbruch: 'Cancelled. You can try again or close this sheet.', schiefgegangen: 'Sharing did not work. Please try again.',
+    pdfFuss: 'Is part of the sheet cut off? With «Share / Print» you can print it, save it to Files or open it in Books.',
+    pdfOhne: 'This device does not show PDF files inside the app. With «Share / Print» you can print the sheet, save it or open it in a PDF app.'
+  } : {
     apkg: { titel: 'Vokabeln als Anki-Paket', text: 'Tippe auf „Teilen / Sichern…“ und wähle <b>„AnkiMobile“</b> (bzw. „In AnkiMobile öffnen“), um die Karten direkt in Anki zu übernehmen. Ohne Anki: <b>„In Dateien sichern“</b>.' },
     csv: { titel: 'Vokabeln als Tabelle (CSV)', text: 'Tippe auf „Teilen / Sichern…“ und wähle zum Beispiel <b>„In Dateien sichern“</b> oder eine Tabellen-App wie Numbers.' },
-    pdf: { titel: 'Vokabelblatt (PDF)' }
+    pdf: { titel: 'Vokabelblatt (PDF)' },
+    teilen: 'Teilen / Sichern…', drucken: 'Teilen / Drucken', laden: 'Datei herunterladen', ladenKurz: 'Herunterladen', laedt: 'Wird geladen …', nochmal: 'Erneut versuchen',
+    schliessen: '<button class="btn btn-ghost" type="button" data-schliessen>Schließen</button>',
+    zurueck: '<button class="btn btn-ghost btn-klein" type="button" data-schliessen><span aria-hidden="true">←</span> Zurück</button>',
+    fehler: 'Die Datei konnte nicht geladen werden. Prüfe die Internetverbindung.', fertig: '✓ Weitergegeben. Du kannst das Blatt jetzt schließen.',
+    abbruch: 'Abgebrochen. Du kannst es noch einmal versuchen oder das Blatt schließen.', schiefgegangen: 'Teilen hat nicht geklappt. Versuche es noch einmal.',
+    pdfFuss: 'Wird das Blatt nicht ganz angezeigt? Über „Teilen / Drucken“ kannst du es drucken, in Dateien sichern oder in Bücher öffnen.',
+    pdfOhne: 'Dieses Gerät zeigt PDF-Dateien nicht direkt in der App an. Über „Teilen / Drucken“ kannst du das Blatt drucken, sichern oder in einer PDF-App öffnen.'
   };
   const app = () => !!(L && L.app);
   const teilenMoeglich = () => typeof navigator.share === 'function' && typeof navigator.canShare === 'function' && typeof File === 'function';
@@ -71,7 +91,7 @@
     let datei = null;
     const ohneTeilen = () => { knopf.hidden = true; ersatz.hidden = false; };
     if (!teilenMoeglich()) { ohneTeilen(); return; }
-    knopf.disabled = true; knopf.dataset.text = knopf.dataset.text || knopf.textContent; knopf.textContent = 'Wird geladen …';
+    knopf.disabled = true; knopf.dataset.text = knopf.dataset.text || knopf.textContent; knopf.textContent = T.laedt;
     const laden = () => fetch(d.url, { credentials: 'same-origin' }).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); })
       .then(b => {
         datei = new File([b], d.name, { type: TYP[d.endung] || b.type || 'application/octet-stream' });
@@ -79,26 +99,26 @@
         if (!ok) return ohneTeilen();
         knopf.disabled = false; knopf.textContent = knopf.dataset.text; meldung.textContent = '';
       })
-      .catch(() => { knopf.disabled = false; knopf.textContent = 'Erneut versuchen'; datei = null; meldung.textContent = 'Die Datei konnte nicht geladen werden. Prüfe die Internetverbindung.'; });
+      .catch(() => { knopf.disabled = false; knopf.textContent = T.nochmal; datei = null; meldung.textContent = T.fehler; });
     knopf.addEventListener('click', () => {
-      if (!datei) { knopf.disabled = true; knopf.textContent = 'Wird geladen …'; laden(); return; }
+      if (!datei) { knopf.disabled = true; knopf.textContent = T.laedt; laden(); return; }
       meldung.textContent = '';
-      navigator.share({ files: [datei], title: titel }).then(() => { meldung.textContent = '✓ Weitergegeben. Du kannst das Blatt jetzt schließen.'; },
-        e => { meldung.textContent = e && e.name === 'AbortError' ? 'Abgebrochen. Du kannst es noch einmal versuchen oder das Blatt schließen.' : 'Teilen hat nicht geklappt. Versuche es noch einmal.'; });
+      navigator.share({ files: [datei], title: titel }).then(() => { meldung.textContent = T.fertig; },
+        e => { meldung.textContent = e && e.name === 'AbortError' ? T.abbruch : T.schiefgegangen; });
     });
     laden();
   }
 
   function blattDatei(d, a) {
-    const art = ART[d.endung];
+    const art = T[d.endung];
     const dlg = oeffnen(`<div class="dl-blatt-innen">
       <h2 id="dl-blatt-titel">${art.titel}</h2>
       <p class="dl-datei"><span aria-hidden="true">${d.endung === 'apkg' ? '🗂️' : '📊'}</span> ${esc(d.name)}</p>
       <p class="hinweis">${art.text}</p>
       <div class="zeile-knoepfe">
-        <button class="btn btn-primary" type="button" data-teilen>Teilen / Sichern…</button>
-        <a class="btn btn-ghost dl-ersatz" href="${esc(d.url)}" download="${esc(d.name)}" hidden>Datei herunterladen</a>
-        <button class="btn btn-ghost" type="button" data-schliessen>Schließen</button>
+        <button class="btn btn-primary" type="button" data-teilen>${T.teilen}</button>
+        <a class="btn btn-ghost dl-ersatz" href="${esc(d.url)}" download="${esc(d.name)}" hidden>${T.laden}</a>
+        ${T.schliessen}
       </div>
       <p class="dl-meldung" role="status" aria-live="polite"></p>
     </div>`, 'dl-blatt-klein', a);
@@ -111,18 +131,18 @@
   // dort steht statt des Rahmens der Hinweis auf „Teilen / Drucken“.
   const pdfAnzeige = () => navigator.pdfViewerEnabled === true || 'standalone' in navigator;
   function ansichtPdf(d, a) {
-    const anzeige = pdfAnzeige() ? `<iframe class="pdf-rahmen" src="${esc(d.url)}" title="${ART.pdf.titel}: ${esc(d.name)}"></iframe>
-      <p class="pdf-fuss hinweis">Wird das Blatt nicht ganz angezeigt? Über „Teilen / Drucken“ kannst du es drucken, in Dateien sichern oder in Bücher öffnen.</p>`
-      : `<div class="pdf-ersatz"><p><span aria-hidden="true">📄</span> ${esc(d.name)}</p><p class="hinweis">Dieses Gerät zeigt PDF-Dateien nicht direkt in der App an. Über „Teilen / Drucken“ kannst du das Blatt drucken, sichern oder in einer PDF-App öffnen.</p></div>`;
+    const anzeige = pdfAnzeige() ? `<iframe class="pdf-rahmen" src="${esc(d.url)}" title="${T.pdf.titel}: ${esc(d.name)}"></iframe>
+      <p class="pdf-fuss hinweis">${T.pdfFuss}</p>`
+      : `<div class="pdf-ersatz"><p><span aria-hidden="true">📄</span> ${esc(d.name)}</p><p class="hinweis">${T.pdfOhne}</p></div>`;
     const dlg = oeffnen(`<div class="pdf-kopf">
-        <button class="btn btn-ghost btn-klein" type="button" data-schliessen><span aria-hidden="true">←</span> Zurück</button>
-        <h2 id="dl-blatt-titel">${ART.pdf.titel}</h2>
-        <button class="btn btn-primary btn-klein" type="button" data-teilen>Teilen / Drucken</button>
-        <a class="btn btn-primary btn-klein dl-ersatz" href="${esc(d.url)}" download="${esc(d.name)}" hidden>Herunterladen</a>
+        ${T.zurueck}
+        <h2 id="dl-blatt-titel">${T.pdf.titel}</h2>
+        <button class="btn btn-primary btn-klein" type="button" data-teilen>${T.drucken}</button>
+        <a class="btn btn-primary btn-klein dl-ersatz" href="${esc(d.url)}" download="${esc(d.name)}" hidden>${T.ladenKurz}</a>
       </div>
       <p class="dl-meldung" role="status" aria-live="polite"></p>
       ${anzeige}`, 'dl-blatt-pdf', a);
-    teilenVorbereiten(dlg, d, ART.pdf.titel);
+    teilenVorbereiten(dlg, d, T.pdf.titel);
     dlg.querySelector('[data-schliessen]').focus({ preventScroll: true });
   }
 
@@ -130,7 +150,7 @@
     if (e.defaultPrevented || e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const a = e.target && e.target.closest && e.target.closest('a[href]');
     if (!a || a.closest('dialog.dl-blatt') || !app()) return;          // im Browser: unverändert (Download wie bisher)
-    const d = dateiLink(a); if (!d || !ART[d.endung]) return;
+    const d = dateiLink(a); if (!d || !T[d.endung]) return;
     if (typeof HTMLDialogElement !== 'function') return;                // sehr alte Geräte: Verhalten wie bisher
     e.preventDefault();   // App: nie direkt auf die Datei navigieren
     if (d.endung === 'pdf') ansichtPdf(d, a); else blattDatei(d, a);

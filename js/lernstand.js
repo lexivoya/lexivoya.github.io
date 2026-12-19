@@ -42,7 +42,7 @@
     const plan = ((KURSE.find(k => k.serie === serie) || {}).plan || []).slice().sort((a, b) => a.nr - b.nr);
     const raus = plan.filter(da);
     const kommt = plan.filter(e => !da(e) && e.ab && Date.now() < Date.parse(e.ab)).sort((a, b) => Date.parse(a.ab) - Date.parse(b.ab) || a.nr - b.nr);
-    return { erschienen: raus, angekuendigt: kommt.slice(0, FENSTER) };
+    return { erschienen: raus, angekuendigt: EN ? [] : kommt.slice(0, FENSTER) };   // EN: kein Sendeplan (nur die «bald»-Karte aus dem Bau)
   }
   function anwenden() { KURSE.forEach(k => { k.folgen = KURS_FOLGEN[k.serie].filter(erschienen); }); }   // Lernmenü: nur Erschienenes
   anwenden();
@@ -84,15 +84,15 @@
   // Karte einer erschienenen Folge (Kurse-Seite, Befund Andreas Reinert 2026-12-02): gleiches HTML wie folge_karte_html in bauen.py
   function folgeMetaText(f) {
     const t = [];
-    if (f && f.dauer) t.push(`${Math.max(1, Math.round(f.dauer / 60))} Min.`);
+    if (f && f.dauer) t.push(`${Math.max(1, Math.round(f.dauer / 60))} ${EN ? 'min' : 'Min.'}`);
     const n = f && f.woerter ? f.woerter.length : 0;
-    if (n) t.push(`${n} ${n === 1 ? 'neues Wort' : 'neue Wörter'}`);
+    if (n) t.push(EN ? `${n} new words and phrases` : `${n} ${n === 1 ? 'neues Wort' : 'neue Wörter'}`);
     return t.join(' · ');
   }
   function folgeKarteHtml(e) {
     const meta = folgeMetaText(FOLGE(e.id));
     return `<li class="folge-karte" data-folge-karte="${e.id}"><a class="folge-link" href="${e.url}">` +
-      `<span class="fk-bild">${thumbHtml(e.thumb, 'Vorschaubild Folge ' + e.nr, '(max-width:640px) 92vw, 420px')}<span class="fk-play" aria-hidden="true">Ansehen</span>` +
+      `<span class="fk-bild">${thumbHtml(e.thumb, (EN ? 'Thumbnail episode ' : 'Vorschaubild Folge ') + e.nr, '(max-width:640px) 92vw, 420px')}<span class="fk-play" aria-hidden="true">${EN ? 'Watch' : 'Ansehen'}</span>` +
       `<span class="fk-weiter" hidden></span></span>` +
       `<span class="fk-text"><span class="fk-name">${escH(L.folgeLabel(e.id))}</span>` +
       `<span class="fk-zeile">${meta ? `<span class="fk-meta">${escH(meta)}</span> ` : ''}<span class="folge-status" data-folge="${e.id}"></span></span></span></a></li>`;
@@ -107,14 +107,16 @@
     KURSE.forEach(k => {
       const f = fenster(k.serie), fk = f, n = f.erschienen.length, erste = f.angekuendigt[0];
       document.querySelectorAll(`[data-online="${k.serie}"]`).forEach(el => {
-        el.textContent = `${n} ${n === 1 ? 'Folge' : 'Folgen'} online` + (k.folgen_geplant ? ` · ${k.folgen_geplant} geplant` : '');
+        el.textContent = EN ? `${n} ${n === 1 ? 'episode' : 'episodes'} online` + (k.folgen_geplant ? ` · ${k.folgen_geplant} planned` : '')
+          : `${n} ${n === 1 ? 'Folge' : 'Folgen'} online` + (k.folgen_geplant ? ` · ${k.folgen_geplant} geplant` : '');
       });
       document.querySelectorAll(`ol[data-folgenliste="${k.serie}"]`).forEach(ol => {
         // Kursseite mit Stufen (Auftrag 2026-12-15-09): je Kapitel eine Liste, nur mit den Folgen dieses Kapitels
         const nur = ol.dataset.kapitelFolgen != null ? new Set(ol.dataset.kapitelFolgen.split(' ').filter(Boolean)) : null;
         const f = nur ? { erschienen: fk.erschienen.filter(e => nur.has(e.id)), angekuendigt: fk.angekuendigt.filter(e => nur.has(e.id)) } : fk;
         const soll = f.erschienen.map(e => 'e' + e.nr).concat(f.angekuendigt.map(e => 'a' + e.nr)).join(' ');
-        const ist = [...ol.children].map(li => {
+        const bald = ol.querySelector('[data-bald-karte]');   // SCHNACK: Karte der nächsten Episode ohne Termin, bleibt beim Neurechnen stehen
+        const ist = [...ol.children].filter(li => li !== bald).map(li => {
           if (li.dataset.ankuendigung) return 'a' + li.dataset.ankuendigung;
           const s = li.querySelector('[data-folge]'), e = s && PLAN(s.dataset.folge); return 'e' + (e ? e.nr : '?');
         }).join(' ');
@@ -122,6 +124,7 @@
         neuGebaut = true;
         ol.innerHTML = f.erschienen.filter(e => e.url).map(folgeKarteHtml)
           .concat(f.angekuendigt.map(e => ankuendigungHtml(k, e))).join('\n');
+        if (bald) ol.append(bald);
       });
       document.querySelectorAll(`.vormerk[data-vormerk="${k.serie}"]`).forEach(v => {     // Nächste Folge
         const box = v.closest('#naechste-folge') || v.closest('p.vormerk-zeile') || v;
@@ -265,7 +268,8 @@
     // Stufe und Kapitel einer Folge (Auftrag 2026-12-15-09): {stufe, nr, von, titel, id} oder null (Kurs ohne Stufen)
     kapitelVon(id) {
       for (const k of KURSE) for (const s of k.stufen || []) for (const kap of s.kapitel)
-        if (kap.folgen.includes(id)) return { stufe: s.stufe, nr: kap.nr, von: s.kapitel.length, titel: kap.titel, id: kap.id };
+        if (kap.folgen.includes(id)) return { stufe: s.stufe, nr: kap.nr, von: s.kapitel.reduce((n, x) => n + (x.geplant || 8), 0) >= (s.geplant || 0) ? s.kapitel.length : null,   // null: Kapitelliste noch unvollständig
+           titel: kap.titel, id: kap.id };
       return null;
     },
     kursWoerter(serie) { return L.kurs(serie).folgen.flatMap(id => FOLGE(id).woerter); },
@@ -288,7 +292,7 @@
       const W = EN ? { los: 'Start', weiter: 'Continue', wdh: 'Review', folge: 'Episode', kap: 'Chapter', von: 'of', woerter: 'review words' }
         : { los: 'Loslegen', weiter: 'Weiter', wdh: 'Wiederholen', folge: 'Folge', kap: 'Kapitel', von: 'von', woerter: 'Wörter wiederholen' };
       // Weiterlernen geht der Reihe nach über Kapitel- und Stufengrenzen (Reihenfolge der Folgen = Reihenfolge der Kapitel, Stufen-Wache)
-      const kapText = id => { const c = L.kapitelVon(id); return c ? ` (${c.stufe} · ${W.kap} ${c.nr} ${W.von} ${c.von}: ${c.titel})` : ''; };
+      const kapText = id => { const c = L.kapitelVon(id); return c ? ` (${c.stufe} · ${W.kap} ${c.nr}${c.von ? ` ${W.von} ${c.von}` : ''}: ${c.titel})` : ''; };
       // \u00a0 = geschütztes Leerzeichen: «Folge N» bricht nie zwischen Wort und Zahl um (Befund 18.12.2026, Menü-Wache)
       const zu = (wort, id, anker) => ({ wort, ziel: `${k.sprache} · ${W.folge}\u00a0${FOLGE(id).nr}`, href: FOLGE(id).url + (anker ? '#' + anker : ''), titel: L.folgeLabel(id) + kapText(id), folge: id });
       if (!st.aktiv) return zu(W.los, k.folgen[0]);
@@ -338,9 +342,15 @@
   const APP_HINWEIS = 'lexivoya.app-hinweis';
   function appHinweis() {
     let gesehen = false; try { gesehen = localStorage.getItem(APP_HINWEIS) === '1'; } catch (e) {}
-    if (!APP || gesehen || L.hatDaten() || document.getElementById('app-hinweis') || document.documentElement.lang !== 'de') return;   // nur deutsche Welt (W1)
+    if (!APP || gesehen || L.hatDaten() || document.getElementById('app-hinweis') || (EN && !KURSE.length)) return;   // beide Welten; EN erst mit Lernkurs
     const box = document.createElement('aside'); box.id = 'app-hinweis'; box.className = 'karte app-hinweis wrap-innen'; box.setAttribute('role', 'note');
-    box.innerHTML = `<h2>Willkommen in der Lexivoya-App</h2>
+    box.innerHTML = EN ? `<h2>Welcome to the Lexivoya app</h2>
+      <p>The app on your home screen has its <b>own storage</b>, separate from Safari. If you have already been learning in Safari, you can’t see your notebook here yet. This is how you bring it along:</p>
+      <ol><li>Open <b>lexivoya.com/en/</b> in Safari, tap “My notebook” and there, under “Save your progress”, tap <b>“Save as a file”</b>. The file goes to the Files app (Downloads folder).</li>
+        <li>Come back to this app, tap “My notebook” → <b>“Load a file”</b> and choose the file.</li></ol>
+      <p class="hinweis">From then on it is best to keep learning only here: the app and Safari do not sync by themselves. New to Lexivoya? Then simply tap “Got it”.</p>
+      <div class="zeile-knoepfe"><a class="btn btn-primary btn-klein" href="/en/notebook/#save">Go to “Load a file”</a><button class="btn btn-ghost btn-klein" type="button">Got it</button></div>`
+      : `<h2>Willkommen in der Lexivoya-App</h2>
       <p>Die App auf deinem Home-Bildschirm hat ihren <b>eigenen Speicher</b> — getrennt von Safari. Wenn du vorher schon in Safari gelernt hast, ist dein Stand hier deshalb noch nicht zu sehen. So nimmst du ihn mit:</p>
       <ol><li>Öffne <b>lexivoya.com</b> in Safari, tippe auf „Mein Heft“ und dort unter „Lernstand sichern“ auf <b>„Als Datei sichern“</b>. Die Datei landet in der App „Dateien“ (Ordner Downloads).</li>
         <li>Komm zurück in diese App, tippe auf „Mein Heft“ → <b>„Datei laden“</b> und wähle die Datei.</li></ol>
@@ -348,7 +358,7 @@
       <div class="zeile-knoepfe"><a class="btn btn-primary btn-klein" href="/heft/#sichern">Zu „Datei laden“</a><button class="btn btn-ghost btn-klein" type="button">Verstanden</button></div>`;
     const zu = () => { try { localStorage.setItem(APP_HINWEIS, '1'); } catch (e) {} box.remove(); };
     box.querySelector('button').addEventListener('click', zu);
-    box.querySelector('a').addEventListener('click', () => { if (location.pathname === '/heft/') zu(); });
+    box.querySelector('a').addEventListener('click', () => { if (location.pathname === HEFT) zu(); });
     const main = document.querySelector('main'); main && main.prepend(box);
   }
   document.addEventListener('lernstand', () => { if (L.hatDaten()) { const b = document.getElementById('app-hinweis'); b && b.remove(); } });

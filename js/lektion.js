@@ -1,11 +1,23 @@
 /* Lexivoya · Lektionsseite: Video (erst nach Klick, youtube-nocookie), Quiz an den Zeitmarken, Vokabeln, Schreibtest.
    Menü-Konzept v2: Jede Bearbeitung merkt Kurs, Folge und Abschnitt (L.aktivitaet) für „Weiterlernen“; das Video setzt an
-   der zuletzt gesehenen Stelle fort. */
+   der zuletzt gesehenen Stelle fort.
+   Beide Welten (Auftrag 2026-12-18-04): CHINWAG-Lektion und SCHNACK-Episode laufen über dieses eine Skript (vorher schnack.js). Texte in T,
+   Anker der Abschnitte in ANKER; «Add to notebook» gibt es nur in der englischen Welt (im deutschen Heft stehen die Wörter von selbst). */
 (function () {
   'use strict';
   const L = window.Lernstand, D = L.daten, $ = s => document.querySelector(s);
   const F = D.folgen.find(f => f.id === document.body.dataset.folge);
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const EN = L.welt === 'en';
+  const ANKER = EN ? { video: 'medium', quiz: 'quiz', schreiben: 'writing', woerter: 'words' } : { video: 'player', quiz: 'quiz-abschnitt', schreiben: 'ueben', woerter: 'woerter' };
+  const T = EN ? { ab: t => `Watch from ${t}`, weiterAb: t => `Continue from ${t}`, imVideo: 'Back to the video', frage: (a, b) => `Quiz · Question ${a} of ${b}`, richtig: 'Correct!', falsch: 'Not quite.',
+      spaeter: 'This question will come back later.', weiter: 'Next', antwort: t => `Watch the answer in the video (${t})`, von: 'of', quiz: 'Quiz', wdh: 'Review',
+      stand: (a, b) => `${a} of ${b} questions answered`, offen: n => ` · ${n} to repeat`, alle: ' · all correct last time', keine: 'No question answered yet.',
+      stempel: n => `Episode ${n}<small>completed</small>`, fuer: (g, q, n) => `For the stamp in your notebook: watch the episode${g} and answer all ${n} quiz questions${q}.` }
+    : { ab: t => `Ab ${t} ansehen`, weiterAb: t => `Weiter ab ${t}`, imVideo: 'Weiter im Video', frage: (a, b) => `Quiz · Frage ${a} von ${b}`, richtig: 'Richtig!', falsch: 'Nicht ganz.',
+      spaeter: 'Diese Frage kommt später noch einmal.', weiter: 'Weiter', antwort: t => `Antwort im Video ansehen (${t})`, von: 'von', quiz: 'Quiz', wdh: 'Wiederholung',
+      stand: (a, b) => `${a} von ${b} Fragen beantwortet`, offen: n => ` · ${n} zum Wiederholen`, alle: ' · alle zuletzt richtig', keine: 'Noch keine Frage beantwortet.',
+      stempel: n => `Folge ${n}<small>geschafft</small>`, fuer: (g, q, n) => `Für den Stempel in deinem Heft: Folge ansehen${g} und alle ${n} Quizfragen beantworten${q}.` };
   let player = null, uhr = null, gefragt = new Set(), maxZeit = 0;
 
   // ---------------------------------------------------------------- Video: Klick zum Laden
@@ -20,7 +32,7 @@
     window.onYouTubeIframeAPIReady = () => {
       player = new YT.Player('yt', {
         host: 'https://www.youtube-nocookie.com', videoId: box.dataset.youtube,
-        playerVars: { rel: 0, playsinline: 1, modestbranding: 1, start: Math.floor(start || 0) },
+        playerVars: { rel: 0, playsinline: 1, modestbranding: 1, ...(EN ? { hl: 'en', cc_lang_pref: 'en' } : {}), start: Math.floor(start || 0) },
         events: { onReady: e => e.target.playVideo(),
           onStateChange: e => { if (e.data === 1) { L.exklusiv('video'); laufen(); } else stopp(); } }   // Video startet → Übungs-Audio stoppt
       });
@@ -37,7 +49,7 @@
   const knopfText = () => {
     const k = box.querySelector('.laden .knopf'); if (!k) return;
     if (!k.dataset.text) k.dataset.text = k.textContent;
-    const t = sprung(); k.textContent = t != null ? `Ab ${mmss(t)} ansehen` : fortsetzen ? `Weiter ab ${mmss(gemerkt)}` : k.dataset.text;
+    const t = sprung(); k.textContent = t != null ? T.ab(mmss(t)) : fortsetzen ? T.weiterAb(mmss(gemerkt)) : k.dataset.text;
   };
   knopfText();
   if (sprung() != null) box.scrollIntoView({ block: 'center' });
@@ -57,7 +69,7 @@
   const mlZeilen = document.getElementById('ml-lines');   // Tipp auf einen Satz = wie ein Kapitel-Knopf (Klick → Video springt)
   if (mlZeilen) mlZeilen.addEventListener('click', e => { const u = e.target.closest('[data-t]'); if (u) laden(+u.dataset.t); });
   let gemerktUm = 0;
-  function laufen() { stopp(); uhr = setInterval(pruefeZeit, 250); L.aktivitaet(F.id, 'player'); }
+  function laufen() { stopp(); uhr = setInterval(pruefeZeit, 250); L.aktivitaet(F.id, ANKER.video); }
   function stopp() { clearInterval(uhr); uhr = null; }
   function pruefeZeit() {
     const t = player.getCurrentTime(), dur = player.getDuration() || F.dauer;
@@ -65,25 +77,28 @@
     if (t > maxZeit && t - maxZeit < 2) maxZeit = t;      // nur zusammenhängend Gesehenes zählt (kein Vorspulen ans Ende)
     for (const q of F.quiz) {
       if (t < q.t - 5) gefragt.delete(q.id);             // zurückgespult: Frage darf wieder kommen
-      if (!gefragt.has(q.id) && t >= q.t && t < q.t + 4) { gefragt.add(q.id); player.pauseVideo(); zeigeFrage(q, () => { qbox.hidden = true; player.playVideo(); }, null, 'Weiter im Video'); return; }
+      if (!gefragt.has(q.id) && t >= q.t && t < q.t + 4) { gefragt.add(q.id); player.pauseVideo(); zeigeFrage(q, () => { qbox.hidden = true; player.playVideo(); }, null, T.imVideo); return; }
     }
     if (dur && maxZeit >= dur * .9 && !L.folge(F.id).gesehen) { const f = L.folge(F.id); f.gesehen = true; L.folgeSetzen(F.id, f); L.einheit(); stempelZeigen(); }
   }
 
   // ---------------------------------------------------------------- Quiz
-  const qbox = $('#quiz');
+  const qbox = $('[data-quizbox]');
   function zeigeFrage(q, weiter, info, knopf) {
     qbox.hidden = false;
-    qbox.innerHTML = `<p class="nr">${info || `Quiz · Frage ${F.quiz.indexOf(q) + 1} von ${F.quiz.length}`}</p><p class="frage">${esc(q.frage)}</p>
-      <div class="optionen">${q.optionen.map((o, i) => `<button type="button" data-i="${i}"><b>${'ABC'[i]}</b><span>${esc(o)}</span></button>`).join('')}</div>
+    qbox.innerHTML = `<p class="nr">${info || T.frage(F.quiz.indexOf(q) + 1, F.quiz.length)}</p><p class="frage">${esc(q.frage)}</p>
+      <div class="optionen">${q.optionen.map((o, i) => `<button type="button" data-i="${i}"><b>${'ABC'[i]}</b><span${q.lang ? ` lang="${q.lang[i]}"` : ''}>${esc(o)}</span></button>`).join('')}</div>
       <div class="rueckmeldung" aria-live="polite"></div>`;
     qbox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     qbox.querySelectorAll('.optionen button').forEach(b => b.addEventListener('click', () => {
       const i = +b.dataset.i, ok = i === q.richtig;
-      L.quizAntwort(F.id, q.id, ok); L.aktivitaet(F.id, 'quiz-abschnitt');
+      L.quizAntwort(F.id, q.id, ok); L.aktivitaet(F.id, ANKER.quiz);
       qbox.querySelectorAll('.optionen button').forEach((x, j) => { x.disabled = true; if (j === q.richtig) x.classList.add('richtig'); else if (j === i) x.classList.add('falsch'); });
-      qbox.querySelector('.rueckmeldung').innerHTML = (ok ? '<span class="gut">Richtig!</span> ' : '<span class="schlecht">Nicht ganz.</span> Diese Frage kommt später noch einmal. ') +
-        esc(q.erklaerung) + `<div class="zeile-knoepfe"><button class="btn btn-primary btn-klein" type="button">${knopf || 'Weiter'}</button></div>`;
+      qbox.querySelector('.rueckmeldung').innerHTML = (ok ? `<span class="gut">${T.richtig}</span> ` : `<span class="schlecht">${T.falsch}</span> ${T.spaeter} `) +
+        esc(q.erklaerung) + `<div class="zeile-knoepfe"><button class="btn btn-primary btn-klein" type="button">${knopf || T.weiter}</button>` +
+        (!knopf && L.erschienen(F.id) ? `<button class="btn btn-ghost btn-klein q-video" type="button">${T.antwort(mmss(q.t))}</button>` : '') + '</div>';
+      const vb = qbox.querySelector('.q-video');          // Auflösung im Film: 5 s nach der Frage (Denkpause 6 s), damit das Video nicht erneut fragt
+      if (vb) vb.addEventListener('click', () => { gefragt.add(q.id); laden(Math.ceil(q.t) + 4); box.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
       const wb = qbox.querySelector('.rueckmeldung button'); wb.focus();
       wb.addEventListener('click', () => { if (typeof weiter === 'function') weiter(); else { qbox.hidden = true; } quizStand(); stempelZeigen(); });
     }));
@@ -92,29 +107,40 @@
   function runde(fragen, titel) {
     let i = 0;
     const naechste = () => { if (i >= fragen.length) { qbox.hidden = true; L.einheit(); quizStand(); stempelZeigen(); return; }
-      const q = fragen[i++]; zeigeFrage(q, naechste, `${titel} · ${i} von ${fragen.length}`); };
+      const q = fragen[i++]; zeigeFrage(q, naechste, `${titel} · ${i} ${T.von} ${fragen.length}`); };
     naechste();
   }
-  $('#quiz-ohne-video').addEventListener('click', () => runde(F.quiz, 'Quiz'));
-  $('#quiz-wiederholen').addEventListener('click', () => runde(L.quizFehler(F.id).map(id => F.quiz.find(q => q.id === id)), 'Wiederholung'));
+  $('#quiz-ohne-video').addEventListener('click', () => runde(F.quiz, T.quiz));
+  $('#quiz-wiederholen').addEventListener('click', () => runde(L.quizFehler(F.id).map(id => F.quiz.find(q => q.id === id)), T.wdh));
   function quizStand() {
     const f = L.folge(F.id), beantwortet = F.quiz.filter(q => f.quiz[q.id]).length, fehler = L.quizFehler(F.id).length;
-    $('#quiz-stand').textContent = beantwortet ? `${beantwortet} von ${F.quiz.length} Fragen beantwortet` + (fehler ? ` · ${fehler} zum Wiederholen` : ' · alle zuletzt richtig') : 'Noch keine Frage beantwortet.';
+    $('#quiz-stand').textContent = beantwortet ? T.stand(beantwortet, F.quiz.length) + (fehler ? T.offen(fehler) : T.alle) : T.keine;
     $('#quiz-wiederholen').hidden = !fehler;
   }
 
   // ---------------------------------------------------------------- Folge gesehen / Stempel
-  $('#gesehen').addEventListener('click', () => { L.aktivitaet(F.id, 'quiz-abschnitt'); const f = L.folge(F.id); if (!f.gesehen) { f.gesehen = true; L.folgeSetzen(F.id, f); L.einheit(); } stempelZeigen(); });
+  $('#gesehen').addEventListener('click', () => { L.aktivitaet(F.id, ANKER.quiz); const f = L.folge(F.id); if (!f.gesehen) { f.gesehen = true; L.folgeSetzen(F.id, f); L.einheit(); } stempelZeigen(); });
   function stempelZeigen() {
     const f = L.folge(F.id), el = $('#stempel-stand');
-    if (f.stempel) el.innerHTML = `<span class="stempel">Folge ${F.nr}<small>geschafft</small></span>`;
-    else el.innerHTML = `<p class="muted">Für den Stempel in deinem Heft: Folge ansehen${f.gesehen ? ' ✓' : ''} und alle ${F.quiz.length} Quizfragen beantworten${F.quiz.every(q => f.quiz[q.id]) ? ' ✓' : ''}.</p>`;
+    if (f.stempel) el.innerHTML = `<span class="stempel">${T.stempel(F.nr)}</span>`;
+    else el.innerHTML = `<p class="muted">${T.fuer(f.gesehen ? ' ✓' : '', F.quiz.every(q => f.quiz[q.id]) ? ' ✓' : '', F.quiz.length)}</p>`;
     $('#gesehen').hidden = f.gesehen || !L.erschienen(F.id);
   }
 
   // ---------------------------------------------------------------- Vokabeln anhören, Schreibtest
-  document.querySelectorAll('.hoeren[data-src]').forEach(b => b.addEventListener('click', () => L.abspielen(b.dataset.src, b)));
-  $('#schreibtest-start').addEventListener('click', () => { L.aktivitaet(F.id, 'ueben'); L.schreibtest($('#schreibtest'), F.woerter); });
+  document.querySelectorAll('.hoer-knopf[data-src]').forEach(b => b.addEventListener('click', () => L.abspielen(b.dataset.src, b)));
+  $('#schreibtest-start').addEventListener('click', () => {
+    if (EN) { L.notizHinzu(F.woerter); notizZeigen(); }   // geübte Wörter gehören ins Notebook (dort kommt die Wiederholung)
+    L.aktivitaet(F.id, ANKER.schreiben); L.schreibtest($('#schreibtest'), F.woerter); });
+
+  // ---------------------------------------------------------------- «Add to notebook» (englische Welt): alle Wörter der Episode in «My notebook»
+  const nz = $('[data-notiz-folge]');
+  function notizZeigen() {
+    if (!nz || !nz.querySelector('[data-notiz]') || !F.woerter.every(L.inNotiz)) return;
+    nz.querySelector('[data-notiz]').hidden = true;
+    nz.querySelector('.notiz-stand').innerHTML = `✓ All ${F.woerter.length} words are in your notebook. <a href="/en/notebook/#review">Practise them in My notebook →</a>`;
+  }
+  if (EN && nz) { nz.querySelector('[data-notiz]').addEventListener('click', () => { L.notizHinzu(F.woerter); L.aktivitaet(F.id, ANKER.woerter); notizZeigen(); }); notizZeigen(); }
 
   quizStand(); stempelZeigen();
   document.addEventListener('folgen', stempelZeigen);     // Sendetermin erreicht, während die Seite offen ist
