@@ -477,7 +477,8 @@
       hb.addEventListener('click', () => L.abspielen(w.audio, hb));
       L.abspielen(w.audio, hb);
       const pruefen = weiss => {
-        const v = weiss ? 'falsch' : L.vergleich(inp.value, w[ZIEL]);
+        // Muster mit Lücke («Das kostet … Euro»): richtig ist auch der Satz, den der Clip sagt («Das kostet zehn Euro»)
+        const e = weiss ? ['falsch'] : [w[ZIEL], w.gesprochen].filter(Boolean).map(s => L.vergleich(inp.value, s)), v = ['leer', 'richtig', 'fast'].find(x => e.includes(x)) || 'falsch';
         if (v === 'leer') { rm.innerHTML = T.leer; inp.focus(); return; }
         const richtig = v !== 'falsch';
         if (wertet) L.antwort(id, richtig);
@@ -485,7 +486,7 @@
         reihe.shift();
         rm.innerHTML = (v === 'richtig' ? `<span class="gut">${T.richtig}</span>` :
           v === 'fast' ? `<span class="gut">${T.fast}</span> ${T.soSchreibt}` : `<span class="schlecht">${weiss ? T.keinProblem : T.noch}</span> ${T.richtigIst}`) +
-          `<p class="loesung" lang="${ZIEL}">${esc(w[ZIEL])}</p><p class="muted">= ${esc(w[HILFE])}</p>`;
+          `<p class="loesung" lang="${ZIEL}">${esc(w.gesprochen || w[ZIEL])}</p><p class="muted">= ${esc(w[HILFE])}</p>`;
         box.querySelector('.zeile-knoepfe').innerHTML = `<button class="btn btn-primary btn-klein" type="button">${reihe.length ? T.weiter : T.fertigK}</button>`;
         const wb = box.querySelector('.zeile-knoepfe button'); wb.addEventListener('click', frage); wb.focus();
         inp.disabled = true;

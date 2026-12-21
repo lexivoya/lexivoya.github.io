@@ -42,6 +42,8 @@ Lexivoya is a free language-learning project from Switzerland. The courses are m
 - [Help & FAQ](https://lexivoya.com/en/help/): Common questions in English.
 - [SCHNACK: learn German with a story](https://lexivoya.com/en/schnack/): German for English speakers (A1): the ongoing story of Maya in Berlin, episode by episode.
 - [SCHNACK, episode 1: Hallo, Berlin!](https://lexivoya.com/en/schnack/episode-1/): Summary, chapters, word sheet with audio, quiz and pronunciation practice.
+- [SCHNACK, episode 2: Woher kommst du?](https://lexivoya.com/en/schnack/episode-2/): Summary, chapters, word sheet with audio, quiz and pronunciation practice.
+- [SCHNACK, episode 3: Zahlen überall](https://lexivoya.com/en/schnack/episode-3/): Summary, chapters, word sheet with audio, quiz and pronunciation practice.
 - [SCHNACK: materials to download](https://lexivoya.com/en/materials/): Vocabulary sheet (PDF), Anki deck with German audio and spreadsheet (CSV) for every chapter, free.
 - [SALTED audiobook in German](https://lexivoya.com/en/noir/listen/): A thriller in German for advanced learners, with the text running along and an English translation.
 - [Lexivoya NOIR: SALTED in German](https://lexivoya.com/en/noir/): A business thriller in German for advanced learners: film, audiobook and e-book.

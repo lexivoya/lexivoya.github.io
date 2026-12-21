@@ -303,8 +303,18 @@
     for (let x = 1; x <= a.length; x++) for (let y = 1; y <= b.length; y++) d[x][y] = Math.min(d[x - 1][y] + 1, d[x][y - 1] + 1, d[x - 1][y - 1] + (a[x - 1] === b[y - 1] ? 0 : 1));
     return d[a.length][b.length] <= 1;
   }
+  // Deutsche Zahlen (SCHNACK Episode 3): Browser schreiben «eins, zwei, drei» als «1 2 3» oder «123», «zehn Euro» als «10 €». Zahlwörter 0–20
+  // werden zu Ziffern, benachbarte Zahlen zu einer Kette; so sind alle Schreibweisen gleich. Zahlen zählen nur exakt.
+  const ZAHLEN = 'null eins zwei drei vier funf sechs sieben acht neun zehn elf zwolf dreizehn vierzehn funfzehn sechzehn siebzehn achtzehn neunzehn zwanzig'.split(' ');
+  const zahlform = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/€/g, ' euro ').replace(/ß/g, 'ss').replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter(Boolean)
+    .map(w => ZAHLEN.includes(w) ? String(ZAHLEN.indexOf(w)) : w).join(' ').replace(/(\d) (?=\d)/g, '$1').split(' ');
   function passt(gehoert, zielText) {                  // alle Nicht-Namen-Wörter des Ziels in Reihenfolge erkannt (tolerant)
     const soll = zielWoerter(zielText).filter(z => !z.name).map(z => z.t), ist = woerter(gehoert);
+    if (Z === 'de' && /\d|€/.test(gehoert)) {
+      const s = zahlform(soll.join(' ')), i = zahlform(gehoert); let k = 0;
+      for (const t of i) if (k < s.length && (/\d/.test(s[k]) ? t === s[k] : aehnlich(t, s[k]))) k++;
+      return soll.length > 0 && k === s.length;
+    }
     let k = 0; for (const t of ist) if (k < soll.length && aehnlich(t, soll[k])) k++;
     return soll.length > 0 && k === soll.length;
   }
